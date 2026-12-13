@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: {
+    qualities: [75],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
