@@ -22,14 +22,14 @@ export default function ServicesPage() {
 
       <ServiceNav />
 
-      <Container className="divide-y divide-line">
-        {services.map((s) => (
-          <section
-            key={s.slug}
-            id={s.slug}
-            aria-labelledby={`${s.slug}-title`}
-            className="grid scroll-mt-30 gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-16"
-          >
+      {services.map((s) => (
+        <section
+          key={s.slug}
+          id={s.slug}
+          aria-labelledby={`${s.slug}-title`}
+          className="scroll-mt-30 py-12 even:bg-brand-50 sm:py-16"
+        >
+          <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <Icon name={s.icon} className="h-8 w-8 text-brand-600" />
               <h2
@@ -62,9 +62,9 @@ export default function ServicesPage() {
                 </ButtonLink>
               </div>
             </div>
-          </section>
-        ))}
-      </Container>
+          </Container>
+        </section>
+      ))}
 
       <CtaBanner
         title="Need a solution tailored to your organization?"

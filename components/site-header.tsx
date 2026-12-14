@@ -99,7 +99,7 @@ function NavMenu({
       </button>
       <div id={id} hidden={!open} className="absolute top-full left-0 z-50 pt-2">
         <ul
-          className={`grid rounded-xl border border-line bg-white p-2 shadow-xl shadow-navy-900/10 ${
+          className={`grid rounded-xl bg-white p-2 shadow-xl shadow-navy-900/10 ${
             wide ? "w-[30rem] grid-cols-2" : "w-72"
           }`}
         >
@@ -152,8 +152,8 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white md:-top-9 transition-shadow ${
-        scrolled ? "border-line shadow-sm" : "border-transparent"
+      className={`sticky top-0 z-50 bg-white md:-top-9 transition-shadow ${
+        scrolled ? "shadow-sm" : ""
       }`}
     >
       {/* Top contact bar */}
@@ -234,7 +234,7 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-white lg:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-white lg:hidden"
       >
         <nav aria-label="Mobile" className="px-6 pt-4 pb-16">
           <ul className="space-y-1">
@@ -255,7 +255,7 @@ export function SiteHeader() {
               );
             })}
           </ul>
-          <div className="mt-6 border-t border-line pt-6 text-sm text-muted">
+          <div className="mt-6 text-sm text-muted">
             <a href={company.phoneHref} className="flex min-h-11 items-center gap-3">
               <Icon name="phone" className="h-4 w-4 text-brand-500" />
               {company.phone}

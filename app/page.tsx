@@ -5,13 +5,13 @@ import { ProcessCards, StatsBand } from "@/components/infographics";
 import {
   ButtonLink,
   Container,
-  ContactStrip,
+  CtaBanner,
   IconBadge,
   MarketList,
   SectionHeading,
   SlantPhoto,
 } from "@/components/ui";
-import { company, mission, photos, services, values, vision } from "@/lib/site";
+import { mission, photos, services, values, vision } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -22,7 +22,7 @@ export default function HomePage() {
           <div className="lg:max-w-[50%]">
             <Link
               href="/about"
-              className="group mb-6 inline-flex min-h-9 items-center gap-2 rounded-full border border-white/35 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="group mb-6 inline-flex min-h-9 items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/25"
             >
               <Icon name="pin" className="h-4 w-4 text-leaf-300" />
               Based in Kigali, Rwanda
@@ -60,7 +60,7 @@ export default function HomePage() {
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <SectionHeading eyebrow="Who we are" title="A technology partner built in Kigali" />
-            <p className="mt-6 border-l-4 border-brand-600 pl-5 text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+            <p className="mt-6 text-lg leading-relaxed text-pretty text-ink sm:text-xl">
               We translate client requirements into practical, reliable, scalable
               and efficient technology solutions.
             </p>
@@ -69,7 +69,7 @@ export default function HomePage() {
               the Republic of Rwanda.
             </p>
           </div>
-          <div className="rounded-3xl bg-brand-700 p-7 text-white shadow-xl shadow-brand-700/20 sm:p-10">
+          <div className="rounded-2xl bg-brand-700 p-7 text-white sm:p-10">
             <h3 className="font-display text-xl font-bold">Our mission</h3>
             <p className="mt-3 leading-relaxed text-white/90">{mission[0]}</p>
             <h3 className="mt-7 font-display text-xl font-bold">Our vision</h3>
@@ -105,15 +105,15 @@ export default function HomePage() {
             {services.map((s) => (
               <li
                 key={s.slug}
-                className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-lg hover:shadow-navy-900/10"
+                className="flex flex-col rounded-2xl bg-brand-50 p-6 lg:p-7"
               >
-                <div className="flex items-center gap-4 border-b-[3px] border-brand-600 bg-brand-50 px-6 py-5 lg:py-7">
+                <div className="flex items-center gap-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white lg:h-14 lg:w-14">
                     <Icon name={s.icon} className="h-6 w-6 lg:h-7 lg:w-7" />
                   </span>
                   <h3 className="font-display leading-snug font-bold text-navy-900 lg:text-lg">{s.label}</h3>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="mt-4 flex flex-1 flex-col">
                   <p className="flex-1 leading-relaxed text-muted">{s.short}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                     <ButtonLink href={`/services#${s.slug}`} label={`Learn more about ${s.label}`}>
@@ -130,11 +130,11 @@ export default function HomePage() {
                 </div>
               </li>
             ))}
-            <li className="flex flex-col justify-center rounded-2xl bg-navy-900 p-7 sm:p-9 lg:col-span-2">
+            <li className="flex flex-col justify-center rounded-2xl bg-brand-700 p-7 sm:p-9 lg:col-span-2">
               <h3 className="font-display text-xl font-bold text-balance text-white sm:text-2xl">
                 Not sure which service you need?
               </h3>
-              <p className="mt-3 max-w-lg leading-relaxed text-white/80">
+              <p className="mt-3 max-w-lg leading-relaxed text-white/90">
                 Share your challenge and we will help you choose the right
                 technology approach.
               </p>
@@ -215,40 +215,35 @@ export default function HomePage() {
       </section>
 
       {/* ───────────────── Investors ───────────────── */}
-      <section>
-        <Container>
-          <div className="grid overflow-hidden rounded-2xl bg-navy-900 lg:grid-cols-2">
-            <div className="px-6 py-10 sm:p-14">
-              <SectionHeading
-                tone="dark"
-                eyebrow="For investors and partners"
-                title="Grow with Rwanda's digital economy"
-                intro="A diversified technology business with recurring service potential and a clear roadmap toward regional and international markets."
-              />
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/investors" variant="accent">
-                  Investor Overview
-                </ButtonLink>
-                <ButtonLink href="/partnerships" variant="ghost-dark">
-                  Partner With Us
-                </ButtonLink>
-              </div>
+      <section className="bg-brand-50 py-16 sm:py-24">
+        <Container className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="For investors and partners"
+              title="Grow with Rwanda's digital economy"
+              intro="A diversified technology business with recurring service potential and a clear roadmap toward regional and international markets."
+            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/investors">Investor Overview</ButtonLink>
+              <ButtonLink href="/partnerships" variant="secondary">
+                Partner With Us
+              </ButtonLink>
             </div>
-            <div className="relative hidden min-h-72 lg:block">
-              <Image
-                src={photos.meeting.src}
-                alt={photos.meeting.alt}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 50vw, 1px"
-                className="object-cover"
-              />
-            </div>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image
+              src={photos.meeting.src}
+              alt={photos.meeting.alt}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </Container>
       </section>
 
-      <ContactStrip phone={company.phone} phoneHref={company.phoneHref} />
+      <CtaBanner />
     </>
   );
 }

@@ -32,9 +32,9 @@ export default function PartnershipsPage() {
             title="Mutually beneficial partnerships"
             intro="SOLVE TECHNOLOGIES LTD is interested in establishing partnerships with organizations that share our commitment to innovation and quality."
           />
-          <ul className="mt-10 grid gap-x-12 border-t border-line sm:grid-cols-2">
+          <ul className="mt-10 grid gap-x-12 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-8">
             {partnerTypes.map((p) => (
-              <li key={p.title} className="flex items-center gap-5 border-b border-line py-5">
+              <li key={p.title} className="flex items-center gap-5">
                 <Icon name={p.icon} className="h-6 w-6 shrink-0 text-brand-600" />
                 <h3 className="font-display leading-snug font-bold text-navy-900 sm:text-lg">{p.title}</h3>
               </li>
@@ -43,24 +43,24 @@ export default function PartnershipsPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-navy-900 py-16 sm:py-24">
-        <Container className="relative grid gap-14 lg:grid-cols-12 lg:items-center">
+      <section className="bg-brand-700 py-16 sm:py-24">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
               tone="dark"
               title="Collaboration that creates lasting value"
               intro="Through strategic collaboration, we seek to share knowledge, access new opportunities, develop innovative solutions and contribute to the advancement of the technology ecosystem."
             />
-            <div className="mt-10">
+            <div className="mt-8">
               <ButtonLink href="/contact?topic=partnership#enquiry" variant="accent">Propose a Partnership</ButtonLink>
             </div>
           </div>
           <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-7">
             {benefits.map((b) => (
               <li key={b.title}>
-                <Icon name={b.icon} className="h-7 w-7 text-leaf-500" />
+                <Icon name={b.icon} className="h-7 w-7 text-leaf-300" />
                 <h3 className="mt-4 font-display text-lg font-bold text-white">{b.title}</h3>
-                <p className="mt-2 leading-relaxed text-white/75">{b.text}</p>
+                <p className="mt-2 leading-relaxed text-white/90">{b.text}</p>
               </li>
             ))}
           </ul>
@@ -70,6 +70,7 @@ export default function PartnershipsPage() {
       <CtaBanner
         title="Let's build something meaningful together"
         text="Whether you are a technology provider, an institution or an investor, we would like to hear how we can collaborate."
+        secondary={{ href: "/investors", label: "Investor Overview" }}
       />
     </>
   );

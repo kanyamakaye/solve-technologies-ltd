@@ -2,10 +2,9 @@ import { ButtonLink, Container } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden bg-paper py-32">
-      <div className="absolute inset-0 bg-grid-light" aria-hidden="true" />
-      <Container className="relative text-center">
-        <p className="font-display text-7xl font-extrabold text-brand-500">404</p>
+    <section className="bg-brand-50 py-20 sm:py-32">
+      <Container className="text-center">
+        <p className="font-display text-7xl font-extrabold text-brand-600">404</p>
         <h1 className="mt-6 font-display text-3xl font-bold text-navy-900 sm:text-4xl">
           This page could not be found
         </h1>

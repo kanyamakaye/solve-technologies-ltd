@@ -419,14 +419,3 @@ export const partnerTypes: { title: string; icon: IconName }[] = [
   { title: "Educational and training institutions", icon: "graduation" },
   { title: "Development partners and investors", icon: "handshake" },
 ];
-
-export const whyUs = [
-  "Software development and customization",
-  "Database and data processing solutions",
-  "Computer systems planning and integration",
-  "Web and application development",
-  "IT infrastructure and hosting-related activities",
-  "Technology research and development",
-  "Software distribution opportunities",
-  "A commitment to professional and customer-focused service delivery",
-];

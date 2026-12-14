@@ -80,13 +80,13 @@ export default function ContactPage() {
           <aside className="min-w-0 space-y-10 lg:col-span-5">
             <div>
               <h2 className="font-display text-xl font-bold text-navy-900">Reach us directly</h2>
-              <ul className="mt-4 divide-y divide-line border-y border-line">
+              <ul className="mt-5 space-y-6">
                 {channels.map((c) => (
                   <li key={c.title}>
                     <a
                       href={c.href}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-start gap-4 py-4"
+                      className="group flex items-start gap-4"
                     >
                       <Icon name={c.icon} className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
                       <span className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-navy-900 p-6 text-white sm:p-9">
+            <div className="rounded-2xl bg-brand-700 p-6 text-white sm:p-9">
               <div>
                 <h2 className="font-display text-xl font-bold">What happens next?</h2>
                 <ol className="mt-6 space-y-5">
@@ -116,12 +116,12 @@ export default function ContactPage() {
                     ["We deliver", "We develop, test and deploy your solution, then support its continuous improvement."],
                   ].map(([t, d], i) => (
                     <li key={t} className="flex gap-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf-600 font-display text-sm font-bold">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf-300 text-navy-950 font-display text-sm font-bold">
                         {i + 1}
                       </span>
                       <div>
                         <p className="font-semibold">{t}</p>
-                        <p className="mt-1 text-sm leading-relaxed text-white/70">{d}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-white/90">{d}</p>
                       </div>
                     </li>
                   ))}

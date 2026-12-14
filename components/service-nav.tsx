@@ -36,7 +36,7 @@ export function ServiceNav() {
   return (
     <nav
       aria-label="Services on this page"
-      className="sticky top-18 z-40 border-b border-line bg-white"
+      className="sticky top-18 z-40 bg-white shadow-sm"
     >
       <ul
         ref={listRef}

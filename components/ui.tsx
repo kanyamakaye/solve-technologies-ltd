@@ -117,10 +117,7 @@ export function IconBadge({
   );
 }
 
-/**
- * Photo cut on the logo's slant, with the mark's circuit trace running along
- * the edge. Sits beside hero copy on desktop.
- */
+/** Photo cut on the logo's slant. Sits beside hero copy on desktop. */
 export function SlantPhoto({
   image,
   className = "",
@@ -144,21 +141,6 @@ export function SlantPhoto({
           className={`object-cover ${position}`}
         />
       </div>
-      <svg
-        viewBox="0 0 400 400"
-        fill="none"
-        className="absolute bottom-0 left-0 hidden h-full w-auto max-w-none lg:block"
-        aria-hidden="true"
-      >
-        <path pathLength="1" className="trace" d="M36 400v-62l38-34v-46" stroke="white" strokeWidth="5" strokeLinejoin="round" />
-        <path pathLength="1" className="trace" d="M80 400v-28l34-30h58" stroke="white" strokeWidth="5" strokeLinejoin="round" />
-        {[
-          [74, 248],
-          [182, 342],
-        ].map(([cx, cy]) => (
-          <circle key={cx} cx={cx} cy={cy} r="10" fill="#1a7fe8" stroke="white" strokeWidth="6" />
-        ))}
-      </svg>
     </div>
   );
 }
@@ -214,9 +196,9 @@ export function PageHero({
 /** Client segments as a ruled list. Shared by the home and approach pages. */
 export function MarketList() {
   return (
-    <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2 sm:gap-y-7 lg:grid-cols-3">
       {targetMarkets.map((m) => (
-        <li key={m.title} className="flex items-center gap-4 border-b border-line py-4 sm:py-5">
+        <li key={m.title} className="flex items-center gap-4">
           <Icon name={m.icon} className="h-5 w-5 shrink-0 text-brand-600" />
           <span className="text-sm font-medium text-navy-900 sm:text-base">{m.title}</span>
         </li>
@@ -235,10 +217,10 @@ export function CtaBanner({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-16 sm:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-brand-700 px-6 py-10 sm:px-14 sm:py-14">
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="rounded-2xl bg-brand-700 px-6 py-10 sm:px-14 sm:py-14">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-bold text-balance text-white sm:text-4xl">
                 {title}
@@ -251,36 +233,6 @@ export function CtaBanner({
                 {secondary.label}
               </ButtonLink>
             </div>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function ContactStrip({ phone, phoneHref }: { phone: string; phoneHref: string }) {
-  return (
-    <section className="py-16 sm:py-20">
-      <Container>
-        <div className="flex flex-col gap-8 rounded-3xl border border-line bg-paper p-6 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-bold text-balance text-navy-900 sm:text-3xl">
-              Ready to solve your next technology challenge?
-            </h2>
-            <p className="mt-3 text-muted">
-              Tell us about your objectives and we will design a practical,
-              reliable and scalable solution with you.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href="/contact">Contact Us</ButtonLink>
-            <a
-              href={phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy-900 ring-1 ring-line transition-colors hover:text-brand-600 hover:ring-brand-500"
-            >
-              <Icon name="phone" className="h-4 w-4 text-leaf-600" />
-              {phone}
-            </a>
           </div>
         </div>
       </Container>
