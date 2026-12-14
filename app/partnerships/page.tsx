@@ -52,7 +52,7 @@ export default function PartnershipsPage() {
               intro="Through strategic collaboration, we seek to share knowledge, access new opportunities, develop innovative solutions and contribute to the advancement of the technology ecosystem."
             />
             <div className="mt-10">
-              <ButtonLink href="/contact?topic=partnership#enquiry">Propose a Partnership</ButtonLink>
+              <ButtonLink href="/contact?topic=partnership#enquiry" variant="accent">Propose a Partnership</ButtonLink>
             </div>
           </div>
           <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-7">

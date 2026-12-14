@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { Icon } from "@/components/icons";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { company, siteUrl } from "@/lib/site";
@@ -63,6 +64,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <a
+          href={company.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#0f7a6c] text-white shadow-lg transition-colors hover:bg-[#0b5f54] sm:right-6 sm:bottom-6"
+        >
+          <Icon name="whatsapp" className="h-7 w-7" />
+        </a>
       </body>
     </html>
   );

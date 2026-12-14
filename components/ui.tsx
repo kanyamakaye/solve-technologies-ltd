@@ -22,7 +22,7 @@ export function Eyebrow({
   tone?: "light" | "dark";
 }) {
   return (
-    <p className={`text-sm font-semibold ${tone === "dark" ? "text-leaf-500" : "text-brand-600"}`}>
+    <p className={`text-xs font-bold tracking-[0.14em] uppercase ${tone === "dark" ? "text-leaf-300" : "text-brand-600"}`}>
       {children}
     </p>
   );
@@ -55,7 +55,7 @@ export function SectionHeading({
       {intro && (
         <p
           className={`mt-5 text-lg leading-relaxed text-pretty ${
-            tone === "dark" ? "text-white/75" : "text-muted"
+            tone === "dark" ? "text-white/90" : "text-muted"
           }`}
         >
           {intro}
@@ -69,19 +69,24 @@ export function ButtonLink({
   href,
   children,
   variant = "primary",
+  label,
 }: {
   href: string;
+  /** Accessible name, when the visible text alone is ambiguous. */
+  label?: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost-dark";
+  variant?: "primary" | "secondary" | "accent" | "ghost-dark";
 }) {
   const styles = {
     primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
     secondary: "bg-white text-navy-900 ring-1 ring-line hover:ring-brand-500 hover:text-brand-600",
+    accent: "bg-leaf-300 text-navy-950 hover:bg-white",
     "ghost-dark": "bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/15",
   }[variant];
   return (
     <Link
       href={href}
+      aria-label={label}
       className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${styles}`}
     >
       {children}
@@ -172,11 +177,11 @@ export function PageHero({
   image?: { src: StaticImageData; alt: string };
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-900">
+    <section className="relative overflow-hidden bg-brand-700">
       {image && <SlantPhoto image={image} className="absolute inset-y-0 right-0 hidden w-[44%] lg:block" />}
       <Container className="relative py-12 sm:py-16 lg:py-20">
         <div className="lg:max-w-[54%]">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/70">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/85">
             <ol className="flex items-center gap-2">
               <li>
                 <Link href="/" className="underline-offset-4 hover:text-white hover:underline">
@@ -199,7 +204,7 @@ export function PageHero({
           >
             {title}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-white/80 sm:text-lg">{intro}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-white/90 sm:text-lg">{intro}</p>
         </div>
       </Container>
     </section>
@@ -232,16 +237,16 @@ export function CtaBanner({
   return (
     <section className="py-16 sm:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-navy-900 px-6 py-10 sm:px-14 sm:py-14">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-700 px-6 py-10 sm:px-14 sm:py-14">
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-bold text-balance text-white sm:text-4xl">
                 {title}
               </h2>
-              <p className="mt-4 text-lg text-white/75">{text}</p>
+              <p className="mt-4 text-lg text-white/90">{text}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/contact">Contact Us</ButtonLink>
+              <ButtonLink href="/contact" variant="accent">Contact Us</ButtonLink>
               <ButtonLink href={secondary.href} variant="ghost-dark">
                 {secondary.label}
               </ButtonLink>

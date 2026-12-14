@@ -8,8 +8,7 @@ export default function Loading() {
       <span className="sr-only">Loading page…</span>
 
       {/* Hero skeleton */}
-      <section className="relative overflow-hidden bg-navy-900">
-        <div className="absolute inset-0 bg-grid" aria-hidden="true" />
+      <section className="relative overflow-hidden bg-brand-700">
         <Container className="relative py-24">
           <div className="h-3 w-32 animate-pulse rounded-full bg-white/15" />
           <div className="mt-6 h-10 w-full max-w-xl animate-pulse rounded-lg bg-white/15" />

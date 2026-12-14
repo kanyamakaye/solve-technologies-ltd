@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Icon, type IconName } from "@/components/icons";
-import { processSteps, services } from "@/lib/site";
+import { processSteps, services, targetMarkets } from "@/lib/site";
 
 /* ------------------------------------------------------------------ */
 /* Capability hub: the seven business areas orbiting the company core. */
@@ -241,61 +241,57 @@ export function ValueChain({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Process trace: six stages as nodes on one circuit line.             */
+/* Process cards: the six delivery stages, numbered, on brand blue.    */
 /* ------------------------------------------------------------------ */
 
-export function ProcessTrace() {
+export function ProcessCards() {
   return (
-    <ol className="grid lg:grid-cols-6 lg:gap-x-6">
-      {processSteps.map((step, i) => {
-        const last = i === processSteps.length - 1;
-        return (
-          <li key={step.title} className="relative flex gap-5 pb-7 last:pb-0 lg:block lg:pb-0">
-            {!last && (
-              <span
-                className="absolute top-6 bottom-0 left-[0.6875rem] w-0.5 bg-brand-500/35 lg:top-[0.6875rem] lg:right-[-1.5rem] lg:bottom-auto lg:left-6 lg:h-0.5 lg:w-auto"
-                aria-hidden="true"
-              />
-            )}
-            <span
-              className={`relative block h-6 w-6 shrink-0 rounded-full border-[5px] bg-white ${
-                last ? "border-leaf-600" : "border-brand-600"
-              }`}
-              aria-hidden="true"
-            />
-            <div className="lg:mt-5">
-              <h3 className="font-display leading-snug font-bold text-navy-900">{step.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.short}</p>
-            </div>
-          </li>
-        );
-      })}
+    <ol className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      {processSteps.map((step, i) => (
+        <li
+          key={step.title}
+          className="flex gap-5 rounded-2xl border border-white/25 p-5 sm:block sm:p-7"
+        >
+          <span className="font-display text-2xl leading-none font-extrabold text-leaf-300 sm:text-4xl">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div>
+            <h3 className="font-display leading-snug font-bold text-white sm:mt-5 sm:text-lg">{step.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/90 sm:text-base">{step.short}</p>
+          </div>
+        </li>
+      ))}
     </ol>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* At a glance: verifiable company facts in one ruled bar.             */
+/* Company stats band. Counts come from the content, so they stay true. */
 /* ------------------------------------------------------------------ */
 
-const facts = [
-  { label: "Registered with", value: "Rwanda Development Board" },
-  { label: "Incorporated", value: "December 2026" },
-  { label: "Head office", value: "Nyarutarama, Kigali" },
-  { label: "Business areas", value: "Seven, all registered" },
+const stats = [
+  { value: services.length, label: "Business areas", text: "All registered with the RDB." },
+  {
+    value: services.reduce((n, s) => n + s.items.length, 0),
+    label: "Services",
+    text: "Across our business areas.",
+  },
+  { value: processSteps.length, label: "Delivery stages", text: "From requirements to support." },
+  { value: targetMarkets.length, label: "Client segments", text: "From startups to government." },
 ];
 
-export function AtAGlance() {
+export function StatsBand() {
   return (
-    <section aria-label="Company facts" className="border-b border-line bg-white">
-      <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-6 py-7 lg:grid-cols-4 lg:py-8">
-        {facts.map((f) => (
-          <div key={f.label}>
-            <dt className="text-sm text-muted">{f.label}</dt>
-            <dd className="mt-1 font-display text-sm font-bold text-navy-900 sm:text-lg">{f.value}</dd>
-          </div>
+    <section aria-label="Company at a glance" className="border-t border-white/25 bg-brand-700">
+      <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-7 px-6 py-9 lg:grid-cols-4 lg:py-11">
+        {stats.map((s) => (
+          <li key={s.label} className="lg:border-l lg:border-white/25 lg:pl-7">
+            <p className="font-display text-4xl leading-none font-extrabold text-leaf-300 lg:text-5xl">{s.value}</p>
+            <p className="mt-3 font-semibold text-white">{s.label}</p>
+            <p className="mt-0.5 text-sm text-white/90">{s.text}</p>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   );
 }

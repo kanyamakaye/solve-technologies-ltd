@@ -26,6 +26,14 @@ const channels: {
     action: "Call now",
   },
   {
+    icon: "whatsapp",
+    title: "WhatsApp",
+    lines: [company.phone],
+    href: company.whatsappHref,
+    action: "Start a chat",
+    external: true,
+  },
+  {
     icon: "mail",
     title: "Email us",
     lines: [company.email],

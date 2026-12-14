@@ -13,6 +13,7 @@
   --color-brand-700: #0f55a6;
   --color-leaf-50: #effaef;
   --color-leaf-100: #d8f2d9;
+  --color-leaf-300: #8be58f;
   --color-leaf-500: #22a82a;
   --color-leaf-600: #177a1d;
   --color-ink: #0f172a;
@@ -79,14 +80,7 @@ body {
   }
 }
 
-/* Subtle circuit-grid texture used on dark sections. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
+/* Subtle grid texture used on the 404 page. */
 .bg-grid-light {
   background-image:
     linear-gradient(to right, rgb(10 35 80 / 0.05) 1px, transparent 1px),

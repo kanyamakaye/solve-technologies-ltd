@@ -34,8 +34,8 @@ function TopicField({ topic = "" }: { topic?: string }) {
         <option value="Partnership">Partnership &amp; collaboration</option>
       </select>
       <Icon
-        name="arrowRight"
-        className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 rotate-90 text-muted"
+        name="chevronDown"
+        className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-muted"
       />
     </span>
   );
@@ -227,9 +227,14 @@ export function ContactForm() {
             <p className="font-semibold">Press send in your email app to finish.</p>
             <p className="mt-1">
               If it didn&apos;t open, copy your message and email it to{" "}
-              <span className="font-medium break-all">{company.email}</span>, or call{" "}
-              <a href={company.phoneHref} className="font-medium whitespace-nowrap underline">
-                {company.phone}
+              <span className="font-medium break-all">{company.email}</span>, or send it on{" "}
+              <a
+                href={company.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium whitespace-nowrap underline"
+              >
+                WhatsApp
               </a>
               .
             </p>

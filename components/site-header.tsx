@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { Icon } from "@/components/icons";
-import { company, navigation } from "@/lib/site";
+import { company, companyPages, navigation, services } from "@/lib/site";
 
 // Thin animated bar under a nav link while its page is loading.
 function PendingHint() {
@@ -24,6 +24,101 @@ function PendingHint() {
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
+const linkClass = (active: boolean) =>
+  `relative flex min-h-11 items-center gap-1.5 rounded-lg px-4 text-[0.95rem] font-medium whitespace-nowrap transition-colors ${
+    active ? "bg-brand-50 text-brand-600" : "text-navy-900 hover:text-brand-600"
+  }`;
+
+function NavItem({ href, label, pathname }: { href: string; label: string; pathname: string }) {
+  const active = isActive(pathname, href);
+  return (
+    <li>
+      <Link href={href} aria-current={active ? "page" : undefined} className={linkClass(active)}>
+        {label}
+        <PendingHint />
+      </Link>
+    </li>
+  );
+}
+
+type MenuItem = { href: string; label: string; text?: string };
+
+const serviceLinks: MenuItem[] = [
+  ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.label })),
+  { href: "/services", label: "View all services" },
+];
+
+/** Dropdown that opens on hover, click or keyboard, and closes on Escape or blur. */
+function NavMenu({
+  label,
+  active,
+  items,
+  wide = false,
+}: {
+  label: string;
+  active: boolean;
+  items: readonly MenuItem[];
+  wide?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const isMouse = (e: PointerEvent) => e.pointerType === "mouse";
+
+  return (
+    <li
+      className="relative"
+      onPointerEnter={(e) => isMouse(e) && setOpen(true)}
+      onPointerLeave={(e) => isMouse(e) && setOpen(false)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        button.current?.focus();
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        // With a mouse the menu is already open from hovering, so a click keeps it open.
+        onClick={(e) => {
+          const { pointerType } = e.nativeEvent as unknown as { pointerType?: string };
+          setOpen((v) => pointerType === "mouse" || !v);
+        }}
+        className={linkClass(active)}
+      >
+        {label}
+        <Icon
+          name="chevronDown"
+          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div id={id} hidden={!open} className="absolute top-full left-0 z-50 pt-2">
+        <ul
+          className={`grid rounded-xl border border-line bg-white p-2 shadow-xl shadow-navy-900/10 ${
+            wide ? "w-[30rem] grid-cols-2" : "w-72"
+          }`}
+        >
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-4 py-2.5 transition-colors hover:bg-brand-50"
+              >
+                <span className="block text-sm font-semibold text-navy-900">{item.label}</span>
+                {item.text && <span className="mt-0.5 block text-sm text-muted">{item.text}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
 }
 
 export function SiteHeader() {
@@ -94,28 +189,23 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden xl:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {navigation.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`relative rounded-md px-3 py-2 text-[0.9rem] whitespace-nowrap font-medium transition-colors ${
-                      active ? "text-brand-600" : "text-navy-900 hover:text-brand-600"
-                    }`}
-                  >
-                    {item.label}
-                    {active && (
-                      <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-leaf-500" />
-                    )}
-                    <PendingHint />
-                  </Link>
-                </li>
-              );
-            })}
+            <NavItem href="/" label="Home" pathname={pathname} />
+            <NavMenu
+              key={`company-${pathname}`}
+              label="Who We Are"
+              active={companyPages.some((p) => isActive(pathname, p.href))}
+              items={companyPages}
+            />
+            <NavMenu
+              key={`services-${pathname}`}
+              label="Services"
+              active={isActive(pathname, "/services")}
+              items={serviceLinks}
+              wide
+            />
+            <NavItem href="/contact" label="Contact" pathname={pathname} />
           </ul>
         </nav>
 
@@ -133,7 +223,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-paper xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-paper lg:hidden"
           >
             <Icon name={open ? "close" : "menu"} />
           </button>
@@ -144,7 +234,7 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-white xl:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-white lg:hidden"
       >
         <nav aria-label="Mobile" className="px-6 pt-4 pb-16">
           <ul className="space-y-1">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Icon, type IconName } from "@/components/icons";
-import { AtAGlance, CapabilityHub } from "@/components/infographics";
+import { StatsBand, CapabilityHub } from "@/components/infographics";
 import { ButtonLink, Container, PageHero, SectionHeading } from "@/components/ui";
 import { company, objectives, photos, registration, targetMarkets } from "@/lib/site";
 
@@ -88,7 +88,7 @@ export default function InvestorsPage() {
       />
 
       {/* At a glance */}
-      <AtAGlance />
+      <StatsBand />
 
       {/* Investment thesis */}
       <section className="py-20">

@@ -56,6 +56,7 @@ export const company = {
   },
   phone: "+250 781 093 413",
   phoneHref: "tel:+250781093413",
+  whatsappHref: "https://wa.me/250781093413",
   email: "ihabwicyubahiroasaph@gmail.com",
   ceo: "Asaph IHABWICYUBAHIRO",
 } as const;
@@ -82,6 +83,14 @@ export const navigation = [
   { href: "/partnerships", label: "Partnerships" },
   { href: "/investors", label: "Investors" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+// Pages grouped under the "Who We Are" menu in the desktop header.
+export const companyPages = [
+  { href: "/about", label: "About Us", text: "Our story, values and leadership" },
+  { href: "/approach", label: "Our Approach", text: "Six stages from idea to impact" },
+  { href: "/partnerships", label: "Partnerships", text: "Ways to work together" },
+  { href: "/investors", label: "Investors", text: "Business model and roadmap" },
 ] as const;
 
 export const overview = [

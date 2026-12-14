@@ -31,7 +31,7 @@ All company text (services, values, contact details, registration info) lives in
 
 - Logo, favicon and brand mark: `public/logo.png`, `public/logo-header.png` (no tagline, for small sizes), `public/mark.png`, `app/icon.png`, `app/apple-icon.png`.
 - Background photos are stored locally in `public/images/`. They come from Unsplash under the Unsplash License, which allows free commercial use. Replace them with your own photos using the same file names.
-- Infographics (process trace, capability hub, delivery lifecycle, value chain, company facts) are in `components/infographics.tsx`. They are drawn in code, so they stay sharp and match the brand colours.
+- Infographics (process cards, capability hub, delivery lifecycle, value chain, stats band) are in `components/infographics.tsx`. They are drawn in code, so they stay sharp and match the brand colours.
 
 ## Configuration
 

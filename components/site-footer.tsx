@@ -13,7 +13,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white/75">
-      <div className="relative mx-auto max-w-7xl px-6 pt-12 pb-8 sm:pt-16">
+      <div className="relative mx-auto max-w-7xl px-6 pt-12 pb-24 sm:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-12">
           <div className="col-span-2 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
