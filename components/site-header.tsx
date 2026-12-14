@@ -57,18 +57,19 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${
+      className={`sticky top-0 z-50 border-b bg-white md:-top-9 transition-shadow ${
         scrolled ? "border-line shadow-sm" : "border-transparent"
       }`}
     >
       {/* Top contact bar */}
       <div className="hidden bg-navy-900 text-xs text-white/80 md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6">
-          <p className="flex items-center gap-2">
+          <p className="flex items-center gap-2 whitespace-nowrap">
             <Icon name="pin" className="h-3.5 w-3.5 text-leaf-500" />
-            {company.address.full}
+            <span className="lg:hidden">{company.address.city}</span>
+            <span className="hidden lg:inline">{company.address.full}</span>
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 whitespace-nowrap">
             <a href={company.phoneHref} className="flex items-center gap-2 hover:text-white">
               <Icon name="phone" className="h-3.5 w-3.5 text-leaf-500" />
               {company.phone}
@@ -84,12 +85,12 @@ export function SiteHeader() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-6">
         <Link href="/" className="shrink-0" aria-label={`${company.name} home`}>
           <Image
-            src="/logo.png"
+            src="/logo-header.png"
             alt={company.name}
             width={1400}
             height={412}
             priority
-            className="h-11 w-auto"
+            className="h-12 w-auto"
           />
         </Link>
 
@@ -121,7 +122,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-600 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:inline-flex"
           >
             Start a Project
             <Icon name="arrowRight" className="h-4 w-4" />
@@ -143,9 +144,9 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-18 overflow-y-auto border-t border-line bg-white md:top-27 xl:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-white xl:hidden"
       >
-        <nav aria-label="Mobile" className="px-6 py-6">
+        <nav aria-label="Mobile" className="px-6 pt-4 pb-16">
           <ul className="space-y-1">
             {navigation.map((item) => {
               const active = isActive(pathname, item.href);
@@ -164,19 +165,19 @@ export function SiteHeader() {
               );
             })}
           </ul>
-          <div className="mt-6 space-y-3 border-t border-line pt-6 text-sm text-muted">
-            <a href={company.phoneHref} className="flex items-center gap-3">
+          <div className="mt-6 border-t border-line pt-6 text-sm text-muted">
+            <a href={company.phoneHref} className="flex min-h-11 items-center gap-3">
               <Icon name="phone" className="h-4 w-4 text-brand-500" />
               {company.phone}
             </a>
-            <a href={`mailto:${company.email}`} className="flex items-center gap-3 break-all">
+            <a href={`mailto:${company.email}`} className="flex min-h-11 items-center gap-3 break-all">
               <Icon name="mail" className="h-4 w-4 shrink-0 text-brand-500" />
               {company.email}
             </a>
           </div>
           <Link
             href="/contact"
-            className="mt-6 flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 font-semibold text-white"
+            className="mt-6 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-semibold text-white"
           >
             Start a Project
             <Icon name="arrowRight" className="h-4 w-4" />

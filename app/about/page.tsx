@@ -32,16 +32,20 @@ export default function AboutPage() {
       <PageHero
         image={photos.kigali}
         crumb="About"
-        eyebrow="About us"
-        title="Delivering technology that solves real-world challenges"
+        title={
+          <>
+            Delivering technology that solves{" "}
+            <span className="whitespace-nowrap">real-world</span> challenges
+          </>
+        }
         intro="A privately owned Rwandan technology company focused on software, data, systems and infrastructure solutions that help organizations operate better and grow sustainably."
       />
 
       {/* Overview */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Company overview" title="Who we are" />
+            <SectionHeading title="Who we are" />
             <div className="mt-8 space-y-5 leading-relaxed text-muted">
               {overview.map((p) => (
                 <p key={p.slice(0, 32)}>{p}</p>
@@ -49,13 +53,13 @@ export default function AboutPage() {
             </div>
           </div>
           <aside className="lg:col-span-5">
-            <div className="sticky top-32 rounded-2xl border border-line bg-paper p-8">
-              <Image src="/logo.png" alt={company.name} width={1400} height={412} className="h-auto w-full" />
+            <div className="rounded-2xl bg-paper p-6 sm:p-8 lg:sticky lg:top-28">
+              <Image src="/logo.png" alt={company.name} width={1400} height={412} className="h-auto w-full mix-blend-multiply" />
               <dl className="mt-8 divide-y divide-line text-sm">
                 {registration.map((r) => (
                   <div key={r.label} className="grid grid-cols-5 gap-4 py-3">
                     <dt className="col-span-2 text-muted">{r.label}</dt>
-                    <dd className="col-span-3 font-medium text-navy-900">{r.value}</dd>
+                    <dd className="col-span-3 min-w-0 font-medium break-words text-navy-900">{r.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -65,23 +69,16 @@ export default function AboutPage() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="relative overflow-hidden bg-navy-900 py-24">
-        <div className="absolute inset-0 bg-grid" aria-hidden="true" />
-        <Container className="relative grid gap-6 lg:grid-cols-2">
-          <article className="rounded-3xl bg-white/5 p-10 ring-1 ring-white/10">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-leaf-500 text-white">
-              <Icon name="eye" className="h-7 w-7" />
-            </span>
-            <h2 className="mt-8 font-display text-3xl font-bold text-white">Our Vision</h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/75">{vision}</p>
+      <section className="relative overflow-hidden bg-navy-900 py-16 sm:py-24">
+        <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <article>
+            <h2 className="font-display text-3xl font-bold text-white">Our vision</h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/80">{vision}</p>
           </article>
-          <article className="rounded-3xl bg-white/5 p-10 ring-1 ring-white/10">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white">
-              <Icon name="target" className="h-7 w-7" />
-            </span>
-            <h2 className="mt-8 font-display text-3xl font-bold text-white">Our Mission</h2>
+          <article>
+            <h2 className="font-display text-3xl font-bold text-white">Our mission</h2>
             {mission.map((m) => (
-              <p key={m.slice(0, 32)} className="mt-5 text-lg leading-relaxed text-white/75">
+              <p key={m.slice(0, 32)} className="mt-5 text-lg leading-relaxed text-white/80">
                 {m}
               </p>
             ))}
@@ -90,20 +87,18 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            align="center"
-            eyebrow="Core values"
             title="What we stand for"
             intro="Six principles guide how we work with clients, partners and each other."
           />
-          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((v, i) => (
-              <li key={v.title} className="rounded-2xl border border-line p-8 transition hover:border-brand-500/40 hover:shadow-lg hover:shadow-navy-900/5">
-                <IconBadge name={v.icon} tone={i % 2 ? "leaf" : "brand"} />
-                <h3 className="mt-6 font-display text-xl font-bold text-navy-900">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{v.text}</p>
+          <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((v) => (
+              <li key={v.title}>
+                <Icon name={v.icon} className="h-7 w-7 text-brand-600" />
+                <h3 className="mt-4 font-display text-xl font-bold text-navy-900">{v.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{v.text}</p>
               </li>
             ))}
           </ul>
@@ -111,14 +106,14 @@ export default function AboutPage() {
       </section>
 
       {/* Leadership & governance */}
-      <section className="bg-paper py-24">
+      <section className="bg-paper py-16 sm:py-24">
         <Container className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-white p-10 shadow-sm ring-1 ring-line">
+            <div className="rounded-2xl bg-white p-6 ring-1 ring-line sm:p-10">
               <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-navy-900 to-brand-600 text-white">
                 <Icon name="user" className="h-9 w-9" />
               </div>
-              <h3 className="mt-6 font-display text-2xl font-bold text-navy-900">{company.ceo}</h3>
+              <h3 className="mt-6 font-display text-lg font-bold text-navy-900 min-[360px]:text-2xl">{company.ceo}</h3>
               <ul className="mt-3 space-y-1 text-sm font-medium text-brand-600">
                 <li>Chief Executive Officer (CEO)</li>
                 <li>Chairperson of the Board</li>
@@ -132,7 +127,6 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow="Management & corporate governance"
               title="Responsible leadership, accountable growth"
               intro="SOLVE TECHNOLOGIES LTD is established as a private company limited by shares under the laws governing companies in Rwanda. The company is led by its Chief Executive Officer, who also serves as Chairperson of the Board."
             />
@@ -149,10 +143,9 @@ export default function AboutPage() {
       </section>
 
       {/* Strategic objectives */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Strategic objectives"
             title="Where we are going"
             intro="The objectives that shape our growth in Rwanda's technology sector and beyond."
           />
@@ -172,9 +165,8 @@ export default function AboutPage() {
       {/* Corporate responsibility */}
       <section className="pb-4">
         <Container>
-          <div className="grid gap-10 rounded-3xl border border-line bg-linear-to-br from-leaf-50 to-brand-50 p-10 sm:p-14 lg:grid-cols-2">
+          <div className="grid gap-10 rounded-2xl bg-leaf-50 px-6 py-10 sm:p-14 lg:grid-cols-2">
             <SectionHeading
-              eyebrow="Corporate responsibility"
               title="Technology that advances society"
               intro="We recognize the role of technology in economic development, institutional efficiency and social progress."
             />

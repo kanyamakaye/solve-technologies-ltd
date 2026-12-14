@@ -309,35 +309,41 @@ export const services: Service[] = [
   },
 ];
 
-export const processSteps: { title: string; icon: IconName; text: string }[] = [
+export const processSteps: { title: string; icon: IconName; short: string; text: string }[] = [
   {
     title: "Requirements Analysis",
     icon: "search",
+    short: "We learn your objectives, challenges and expected outcomes.",
     text: "We engage with clients to understand their business objectives, operational challenges, functional requirements, and expected outcomes.",
   },
   {
     title: "Planning and Solution Design",
     icon: "compass",
+    short: "We choose the technologies and define the architecture.",
     text: "We identify appropriate technologies, define system requirements, establish the proposed architecture, and prepare a suitable implementation approach.",
   },
   {
     title: "Development and Customization",
     icon: "code",
+    short: "We build, configure and integrate to agreed requirements.",
     text: "We develop, configure, customize, and integrate technology solutions according to agreed requirements.",
   },
   {
     title: "Testing and Quality Assurance",
     icon: "check",
+    short: "We verify functionality and resolve issues before launch.",
     text: "We verify system functionality, identify potential issues, and ensure that developed solutions meet the intended requirements.",
   },
   {
     title: "Implementation and Deployment",
     icon: "rocket",
+    short: "We put the solution to work in your environment.",
     text: "We support the implementation and deployment of technology solutions within the client's operational environment.",
   },
   {
     title: "Continuous Improvement",
     icon: "refresh",
+    short: "We maintain and adapt it as your needs evolve.",
     text: "We recognize the importance of ongoing maintenance, improvements, and adaptation as business requirements and technologies evolve.",
   },
 ];

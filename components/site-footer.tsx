@@ -13,10 +13,9 @@ export async function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white/75">
-      <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      <div className="relative mx-auto max-w-7xl px-6 pt-12 pb-8 sm:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-12">
+          <div className="col-span-2 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="rounded-xl bg-white p-1.5">
                 <Image src="/mark.png" alt="" width={44} height={44} className="h-11 w-11" />
@@ -39,13 +38,13 @@ export async function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="font-display text-sm font-bold tracking-wider text-white uppercase">
+            <h2 className="font-display text-sm font-bold text-white">
               Company
             </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white">
+                  <Link href={item.href} className="inline-block py-1.5 hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -54,22 +53,22 @@ export async function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-bold tracking-wider text-white uppercase">
+            <h2 className="font-display text-sm font-bold text-white">
               Services
             </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services#${s.slug}`} className="hover:text-white">
-                    {s.title}
+                  <Link href={`/services#${s.slug}`} className="inline-block py-1.5 hover:text-white">
+                    {s.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-bold tracking-wider text-white uppercase">
+          <div className="col-span-2 lg:col-span-3">
+            <h2 className="font-display text-sm font-bold text-white">
               Contact
             </h2>
             <ul className="mt-5 space-y-4 text-sm">

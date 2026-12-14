@@ -40,14 +40,14 @@ const streams: { title: string; type: string; icon: IconName; items: string[]; b
     type: "Project-based",
     icon: "code",
     items: ["Custom software development", "Web & database platforms", "Systems analysis & design"],
-    bar: "bg-brand-500",
+    bar: "bg-brand-600",
   },
   {
     title: "Managed services",
     type: "Recurring",
     icon: "server",
     items: ["Hosting & infrastructure", "Software maintenance", "Data processing & management"],
-    bar: "bg-leaf-500",
+    bar: "bg-leaf-600",
   },
   {
     title: "Software distribution",
@@ -66,9 +66,9 @@ const streams: { title: string; type: string; icon: IconName; items: string[]; b
 ];
 
 const horizons = [
-  { name: "Horizon 1", title: "Build the foundation", items: objectives.slice(0, 3), color: "bg-brand-500", ring: "ring-brand-500" },
-  { name: "Horizon 2", title: "Deepen & partner", items: objectives.slice(3, 6), color: "bg-leaf-500", ring: "ring-leaf-500" },
-  { name: "Horizon 3", title: "Scale & expand reach", items: objectives.slice(6, 9), color: "bg-navy-700", ring: "ring-navy-700" },
+  { name: "Horizon 1", title: "Build the foundation", items: objectives.slice(0, 3), color: "bg-brand-600" },
+  { name: "Horizon 2", title: "Deepen & partner", items: objectives.slice(3, 6), color: "bg-leaf-600" },
+  { name: "Horizon 3", title: "Scale & expand reach", items: objectives.slice(6, 9), color: "bg-navy-700" },
 ];
 
 const keyRegistration = registration.filter((r) =>
@@ -83,51 +83,40 @@ export default function InvestorsPage() {
       <PageHero
         image={photos.meeting}
         crumb="Investors"
-        eyebrow="Investors & partners"
         title="Invest in a growing technology partner from Rwanda"
         intro="SOLVE TECHNOLOGIES LTD combines software engineering, data, infrastructure and research capabilities in one integrated business built to grow with the digital economy."
       />
 
       {/* At a glance */}
-      <section className="relative -mt-14 pb-16">
-        <Container>
-          <AtAGlance />
-        </Container>
-      </section>
+      <AtAGlance />
 
       {/* Investment thesis */}
       <section className="py-20">
         <Container>
           <SectionHeading
-            eyebrow="Investment thesis"
             title="Why SOLVE TECHNOLOGIES LTD"
             intro="Four reasons our business model is built for durable, long-term value creation."
           />
-          <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {thesis.map((t, i) => (
-              <li key={t.title} className="relative overflow-hidden rounded-2xl border border-line p-7">
-                <span className="absolute -top-4 -right-1 font-display text-8xl font-extrabold text-paper" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
-                  <Icon name={t.icon} />
-                </span>
-                <h3 className="relative mt-6 font-display text-lg leading-snug font-bold text-navy-900">{t.title}</h3>
-                <p className="relative mt-3 text-sm leading-relaxed text-muted">{t.text}</p>
+          <ul className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {thesis.map((t) => (
+              <li key={t.title} className="flex gap-5">
+                <Icon name={t.icon} className="mt-0.5 h-7 w-7 shrink-0 text-brand-600" />
+                <div>
+                  <h3 className="font-display text-lg leading-snug font-bold text-navy-900">{t.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{t.text}</p>
+                </div>
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </section>
 
       {/* Business model infographic */}
-      <section className="relative overflow-hidden bg-navy-900 py-24">
-        <div className="absolute inset-0 bg-grid" aria-hidden="true" />
+      <section className="relative overflow-hidden bg-navy-900 py-16 sm:py-24">
         <Container className="relative">
           <SectionHeading
             tone="dark"
             align="center"
-            eyebrow="Business model"
             title="Four complementary revenue streams"
             intro="Our registered activities combine one-off project income with recurring services, product distribution and an innovation pipeline."
           />
@@ -146,7 +135,7 @@ export default function InvestorsPage() {
                       <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-white ${s.bar}`}>
                         <Icon name={s.icon} className="h-5 w-5" />
                       </span>
-                      <span className="rounded-full bg-paper px-3 py-1 text-[0.7rem] font-bold tracking-wide text-muted uppercase">
+                      <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold text-muted">
                         {s.type}
                       </span>
                     </div>
@@ -168,11 +157,10 @@ export default function InvestorsPage() {
       </section>
 
       {/* Capability ecosystem */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="Integrated capabilities"
               title="One company, seven connected business areas"
               intro="Each capability strengthens the others: systems design leads to development, development to hosting and maintenance, and research feeds new solutions back into the portfolio."
             />
@@ -196,14 +184,14 @@ export default function InvestorsPage() {
       </section>
 
       {/* Market reach infographic */}
-      <section className="bg-paper py-24">
+      <section className="bg-paper py-16 sm:py-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <figure aria-label="Market expansion path" className="relative mx-auto aspect-square w-full max-w-[480px]">
             <div className="absolute inset-0 flex items-start justify-center rounded-full border-2 border-dashed border-navy-700/25 bg-white/60 pt-[6%]">
               <span className="rounded-full bg-navy-700 px-3 py-1 text-xs font-bold text-white">International markets</span>
             </div>
             <div className="absolute inset-[16%] flex items-start justify-center rounded-full border-2 border-leaf-500/40 bg-leaf-50 pt-[7%]">
-              <span className="rounded-full bg-leaf-500 px-3 py-1 text-xs font-bold text-white">Regional markets</span>
+              <span className="rounded-full bg-leaf-600 px-3 py-1 text-xs font-bold text-white">Regional markets</span>
             </div>
             <div className="absolute inset-[33%] flex flex-col items-center justify-center rounded-full bg-linear-to-br from-brand-500 to-brand-700 text-center text-white shadow-xl">
               <Icon name="pin" className="h-6 w-6" />
@@ -213,11 +201,10 @@ export default function InvestorsPage() {
           </figure>
           <div>
             <SectionHeading
-              eyebrow="Market opportunity"
               title="Rooted in Rwanda, built to expand"
               intro="We are establishing our presence in Rwanda's technology sector first, then pursuing opportunities in regional and international markets."
             />
-            <p className="mt-8 text-xs font-bold tracking-[0.18em] text-brand-600 uppercase">Target client segments</p>
+            <p className="mt-8 text-sm font-semibold text-navy-900">Target client segments</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {targetMarkets.map((m) => (
                 <li key={m.title} className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-navy-900 ring-1 ring-line">
@@ -231,11 +218,10 @@ export default function InvestorsPage() {
       </section>
 
       {/* Growth horizons */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
             align="center"
-            eyebrow="Strategic roadmap"
             title="Our nine strategic objectives in three growth horizons"
           />
           <ol className="relative mt-16 grid gap-6 lg:grid-cols-3">
@@ -246,7 +232,7 @@ export default function InvestorsPage() {
                   <span className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full font-display font-bold text-white ring-8 ring-white ${h.color}`}>
                     {hi + 1}
                   </span>
-                  <p className="mt-4 text-xs font-bold tracking-[0.18em] text-muted uppercase">{h.name}</p>
+                  <p className="mt-4 text-sm font-semibold text-muted">{h.name}</p>
                   <h3 className="mt-1 font-display text-xl font-bold text-navy-900">{h.title}</h3>
                 </div>
                 <ul className="mt-6 space-y-3">
@@ -267,10 +253,9 @@ export default function InvestorsPage() {
       <section className="pb-24">
         <Container>
           <div className="grid overflow-hidden rounded-3xl bg-navy-900 lg:grid-cols-2">
-            <div className="p-10 sm:p-14">
+            <div className="px-6 py-10 sm:p-14">
               <SectionHeading
                 tone="dark"
-                eyebrow="Governance & compliance"
                 title="Transparent, registered, accountable"
               />
               <dl className="mt-8 divide-y divide-white/10 text-sm">
@@ -286,8 +271,7 @@ export default function InvestorsPage() {
                 </div>
               </dl>
             </div>
-            <div className="relative flex flex-col justify-center overflow-hidden bg-linear-to-br from-brand-600 to-brand-700 p-10 sm:p-14">
-              <div className="absolute inset-0 bg-grid opacity-50" aria-hidden="true" />
+            <div className="relative flex flex-col justify-center overflow-hidden bg-linear-to-br from-brand-600 to-brand-700 px-6 py-10 sm:p-14">
               <div className="relative">
                 <h2 className="font-display text-3xl font-bold text-balance text-white">
                   Let&apos;s discuss the opportunity

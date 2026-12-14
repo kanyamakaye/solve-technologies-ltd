@@ -48,44 +48,14 @@ export default function ContactPage() {
       <PageHero
         image={photos.kigali}
         crumb="Contact"
-        eyebrow="Contact us"
         title="Let's talk about your next technology project"
         intro="Whether you need custom software, data solutions, infrastructure or expert advice, our team is ready to help you find the right solution."
       />
 
-      <section className="relative -mt-12 pb-8">
-        <Container className="grid gap-5 md:grid-cols-3">
-          {channels.map((c) => (
-            <a
-              key={c.title}
-              href={c.href}
-              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group rounded-2xl bg-white p-7 shadow-lg ring-1 shadow-navy-900/5 ring-line transition hover:-translate-y-1 hover:ring-brand-500/40"
-            >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500 text-white">
-                <Icon name={c.icon} />
-              </span>
-              <h2 className="mt-5 font-display text-lg font-bold text-navy-900">{c.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed break-words text-muted">
-                {c.lines.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">
-                {c.action}
-                <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </a>
-          ))}
-        </Container>
-      </section>
-
-      <section id="enquiry" className="scroll-mt-32 py-16">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-line p-8 sm:p-10">
+      <section id="enquiry" className="scroll-mt-18 py-12 sm:py-20">
+        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+          <div className="min-w-0 lg:col-span-7">
+            <div>
               <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
                 Send us an enquiry
               </h2>
@@ -99,10 +69,37 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <aside className="space-y-6 lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl bg-navy-900 p-8 text-white sm:p-10">
-              <div className="absolute inset-0 bg-grid" aria-hidden="true" />
-              <div className="relative">
+          <aside className="min-w-0 space-y-10 lg:col-span-5">
+            <div>
+              <h2 className="font-display text-xl font-bold text-navy-900">Reach us directly</h2>
+              <ul className="mt-4 divide-y divide-line border-y border-line">
+                {channels.map((c) => (
+                  <li key={c.title}>
+                    <a
+                      href={c.href}
+                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group flex items-start gap-4 py-4"
+                    >
+                      <Icon name={c.icon} className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold text-navy-900">{c.title}</span>
+                        {c.lines.map((l) => (
+                          <span key={l} className="block leading-relaxed break-words text-muted">
+                            {l}
+                          </span>
+                        ))}
+                        <span className="mt-1 inline-block text-sm font-semibold text-brand-600 underline-offset-4 group-hover:underline">
+                          {c.action}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-navy-900 p-6 text-white sm:p-9">
+              <div>
                 <h2 className="font-display text-xl font-bold">What happens next?</h2>
                 <ol className="mt-6 space-y-5">
                   {[
@@ -111,7 +108,7 @@ export default function ContactPage() {
                     ["We deliver", "We develop, test and deploy your solution, then support its continuous improvement."],
                   ].map(([t, d], i) => (
                     <li key={t} className="flex gap-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf-500 font-display text-sm font-bold">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf-600 font-display text-sm font-bold">
                         {i + 1}
                       </span>
                       <div>
@@ -122,28 +119,6 @@ export default function ContactPage() {
                   ))}
                 </ol>
               </div>
-            </div>
-
-            <div className="rounded-3xl border border-line bg-paper p-8">
-              <h2 className="font-display text-lg font-bold text-navy-900">Registered office</h2>
-              <address className="mt-3 leading-relaxed text-muted not-italic">
-                {company.name}
-                <br />
-                {company.address.line1}
-                <br />
-                {company.address.line2}
-                <br />
-                {company.address.city}
-              </address>
-              <a
-                href={company.address.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700"
-              >
-                <Icon name="pin" className="h-4 w-4" />
-                Open in Google Maps
-              </a>
             </div>
           </aside>
         </Container>

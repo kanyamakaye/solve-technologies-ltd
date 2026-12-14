@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icons";
+import { targetMarkets } from "@/lib/site";
 
 export function Container({
   children,
@@ -21,12 +22,7 @@ export function Eyebrow({
   tone?: "light" | "dark";
 }) {
   return (
-    <p
-      className={`inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase ${
-        tone === "dark" ? "text-leaf-500" : "text-brand-600"
-      }`}
-    >
-      <span className="h-0.5 w-6 rounded-full bg-leaf-500" aria-hidden="true" />
+    <p className={`text-sm font-semibold ${tone === "dark" ? "text-leaf-500" : "text-brand-600"}`}>
       {children}
     </p>
   );
@@ -39,7 +35,7 @@ export function SectionHeading({
   align = "left",
   tone = "light",
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   align?: "left" | "center";
@@ -48,9 +44,9 @@ export function SectionHeading({
   const centered = align === "center";
   return (
     <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+      {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
       <h2
-        className={`mt-4 font-display text-3xl leading-tight font-bold text-balance sm:text-4xl ${
+        className={`${eyebrow ? "mt-3" : ""} font-display text-3xl leading-tight font-bold text-balance sm:text-4xl ${
           tone === "dark" ? "text-white" : "text-navy-900"
         }`}
       >
@@ -79,14 +75,14 @@ export function ButtonLink({
   variant?: "primary" | "secondary" | "ghost-dark";
 }) {
   const styles = {
-    primary: "bg-brand-500 text-white hover:bg-brand-600 shadow-sm",
+    primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
     secondary: "bg-white text-navy-900 ring-1 ring-line hover:ring-brand-500 hover:text-brand-600",
     "ghost-dark": "bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/15",
   }[variant];
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${styles}`}
+      className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${styles}`}
     >
       {children}
       <Icon name="arrowRight" className="h-4 w-4" />
@@ -116,6 +112,52 @@ export function IconBadge({
   );
 }
 
+/**
+ * Photo cut on the logo's slant, with the mark's circuit trace running along
+ * the edge. Sits beside hero copy on desktop.
+ */
+export function SlantPhoto({
+  image,
+  className = "",
+  position = "object-center",
+}: {
+  image: { src: StaticImageData; alt: string };
+  className?: string;
+  position?: string;
+}) {
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <div className="clip-slant absolute inset-0">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          loading="eager"
+          fetchPriority="high"
+          placeholder="blur"
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          className={`object-cover ${position}`}
+        />
+      </div>
+      <svg
+        viewBox="0 0 400 400"
+        fill="none"
+        className="absolute bottom-0 left-0 hidden h-full w-auto max-w-none lg:block"
+        aria-hidden="true"
+      >
+        <path pathLength="1" className="trace" d="M36 400v-62l38-34v-46" stroke="white" strokeWidth="5" strokeLinejoin="round" />
+        <path pathLength="1" className="trace" d="M80 400v-28l34-30h58" stroke="white" strokeWidth="5" strokeLinejoin="round" />
+        {[
+          [74, 248],
+          [182, 342],
+        ].map(([cx, cy]) => (
+          <circle key={cx} cx={cx} cy={cy} r="10" fill="#1a7fe8" stroke="white" strokeWidth="6" />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export function PageHero({
   eyebrow,
   title,
@@ -123,7 +165,7 @@ export function PageHero({
   crumb,
   image,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   intro: ReactNode;
   crumb: string;
@@ -131,70 +173,66 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-navy-900">
-      {image && (
-        <>
-          <Image
-            src={image.src}
-            alt=""
-            fill
-            priority
-            placeholder="blur"
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div
-            className="absolute inset-0 bg-linear-to-r from-navy-950 via-navy-900/90 to-navy-900/55"
-            aria-hidden="true"
-          />
-        </>
-      )}
-      <div className="absolute inset-0 bg-grid" aria-hidden="true" />
-      <div
-        className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-500/30 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-leaf-500/20 blur-3xl"
-        aria-hidden="true"
-      />
-      <Container className="relative py-20 sm:py-24">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/60">
-          <ol className="flex items-center gap-2">
-            <li>
-              <Link href="/" className="hover:text-white">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-white">
-              {crumb}
-            </li>
-          </ol>
-        </nav>
-        <Eyebrow tone="dark">{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-4xl font-display text-4xl leading-tight font-bold text-balance text-white sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/75">
-          {intro}
-        </p>
+      {image && <SlantPhoto image={image} className="absolute inset-y-0 right-0 hidden w-[44%] lg:block" />}
+      <Container className="relative py-12 sm:py-16 lg:py-20">
+        <div className="lg:max-w-[54%]">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/70">
+            <ol className="flex items-center gap-2">
+              <li>
+                <Link href="/" className="underline-offset-4 hover:text-white hover:underline">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-white">
+                {crumb}
+              </li>
+            </ol>
+          </nav>
+          {eyebrow && (
+            <div className="mt-8">
+              <Eyebrow tone="dark">{eyebrow}</Eyebrow>
+            </div>
+          )}
+          <h1
+            className={`${eyebrow ? "mt-3" : "mt-8"} font-display text-3xl leading-[1.12] font-bold text-balance text-white sm:text-4xl xl:text-5xl`}
+          >
+            {title}
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-white/80 sm:text-lg">{intro}</p>
+        </div>
       </Container>
     </section>
+  );
+}
+
+/** Client segments as a ruled list. Shared by the home and approach pages. */
+export function MarketList() {
+  return (
+    <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+      {targetMarkets.map((m) => (
+        <li key={m.title} className="flex items-center gap-4 border-b border-line py-4 sm:py-5">
+          <Icon name={m.icon} className="h-5 w-5 shrink-0 text-brand-600" />
+          <span className="text-sm font-medium text-navy-900 sm:text-base">{m.title}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function CtaBanner({
   title = "Ready to solve your next technology challenge?",
   text = "Tell us about your objectives. We will work with you to design a practical, reliable and scalable solution.",
+  secondary = { href: "/services", label: "Explore Services" },
 }: {
   title?: string;
   text?: string;
+  secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="py-20">
+    <section className="py-16 sm:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-navy-900 via-navy-800 to-brand-700 px-8 py-14 sm:px-14">
-          <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
+        <div className="relative overflow-hidden rounded-3xl bg-navy-900 px-6 py-10 sm:px-14 sm:py-14">
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-bold text-balance text-white sm:text-4xl">
@@ -204,8 +242,8 @@ export function CtaBanner({
             </div>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/contact">Contact Us</ButtonLink>
-              <ButtonLink href="/services" variant="ghost-dark">
-                Explore Services
+              <ButtonLink href={secondary.href} variant="ghost-dark">
+                {secondary.label}
               </ButtonLink>
             </div>
           </div>
@@ -217,9 +255,9 @@ export function CtaBanner({
 
 export function ContactStrip({ phone, phoneHref }: { phone: string; phoneHref: string }) {
   return (
-    <section className="py-20">
+    <section className="py-16 sm:py-20">
       <Container>
-        <div className="flex flex-col gap-8 rounded-3xl border border-line bg-paper p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-8 rounded-3xl border border-line bg-paper p-6 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-bold text-balance text-navy-900 sm:text-3xl">
               Ready to solve your next technology challenge?

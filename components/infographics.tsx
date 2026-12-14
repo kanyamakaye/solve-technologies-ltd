@@ -48,7 +48,7 @@ export function CapabilityHub() {
         </svg>
 
         <div className="absolute top-1/2 left-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white shadow-2xl ring-8 shadow-navy-900/15 ring-brand-50">
-          <Image src="/mark.png" alt="" width={120} height={120} className="h-[48%] w-[48%]" />
+          <Image src="/mark.png" alt="" width={120} height={120} className="h-[48%] w-[48%] mix-blend-multiply" />
           <p className="mt-1 font-display text-[0.65rem] font-extrabold tracking-wider text-navy-900 md:text-xs">
             SOLVE CORE
           </p>
@@ -62,7 +62,7 @@ export function CapabilityHub() {
           >
             <span
               className={`flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg ${
-                i % 2 ? "bg-leaf-500 shadow-leaf-500/30" : "bg-brand-500 shadow-brand-500/30"
+                i % 2 ? "bg-leaf-600" : "bg-brand-600"
               }`}
             >
               <Icon name={p.icon} />
@@ -80,7 +80,7 @@ export function CapabilityHub() {
           <li key={s.slug} className="flex items-center gap-3 rounded-xl border border-line bg-white p-3">
             <span
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${
-                i % 2 ? "bg-leaf-500" : "bg-brand-500"
+                i % 2 ? "bg-leaf-600" : "bg-brand-600"
               }`}
             >
               <Icon name={s.icon} className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function CapabilityHub() {
 /* Lifecycle wheel: six delivery stages as a continuous cycle.         */
 /* ------------------------------------------------------------------ */
 
-const wheelColors = ["#1a7fe8", "#0f55a6", "#0a2350", "#22a82a", "#1a8c21", "#1268cc"];
+const wheelColors = ["#1268cc", "#0f55a6", "#0a2350", "#177a1d", "#125f17", "#1268cc"];
 
 export function LifecycleWheel() {
   const n = processSteps.length;
@@ -148,9 +148,9 @@ export function LifecycleWheel() {
         </div>
       </figure>
 
-      <ol className="space-y-4">
+      <ol className="divide-y divide-line border-y border-line">
         {processSteps.map((step, i) => (
-          <li key={step.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
+          <li key={step.title} className="flex gap-4 py-5">
             <span
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-sm font-bold text-white"
               style={{ background: wheelColors[i] }}
@@ -196,7 +196,7 @@ export function ValueChain({ tone = "light" }: { tone?: "light" | "dark" }) {
             >
               <span
                 className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-                  i === 0 ? "bg-navy-700 text-white" : "bg-brand-500 text-white"
+                  i === 0 ? "bg-navy-700 text-white" : "bg-brand-600 text-white"
                 }`}
               >
                 <Icon name={step.icon} className="h-5 w-5" />
@@ -211,7 +211,7 @@ export function ValueChain({ tone = "light" }: { tone?: "light" | "dark" }) {
             </div>
             {i < chain.length - 1 && (
               <span
-                className="absolute top-1/2 -right-3 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-leaf-500 text-white shadow md:flex"
+                className="absolute top-1/2 -right-3 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-leaf-600 text-white shadow md:flex"
                 aria-hidden="true"
               >
                 <Icon name="arrowRight" className="h-3.5 w-3.5" />
@@ -220,7 +220,7 @@ export function ValueChain({ tone = "light" }: { tone?: "light" | "dark" }) {
           </li>
         ))}
       </ol>
-      <div className="mt-4 rounded-2xl bg-linear-to-r from-leaf-500 to-leaf-600 p-5 text-white">
+      <div className="mt-4 rounded-2xl bg-linear-to-r from-leaf-600 to-leaf-600 p-5 text-white">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           <p className="flex items-center gap-2 font-display font-bold whitespace-nowrap">
             <Icon name="chart" className="h-5 w-5" />
@@ -241,36 +241,61 @@ export function ValueChain({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* At a glance: key company facts as icon tiles.                        */
+/* Process trace: six stages as nodes on one circuit line.             */
 /* ------------------------------------------------------------------ */
 
-const facts: { value: string; label: string; icon: IconName }[] = [
-  { value: "2026", label: "Incorporated in Rwanda", icon: "file" },
-  { value: "Kigali", label: "Head office, Nyarutarama", icon: "pin" },
-  { value: "7", label: "Registered business areas", icon: "layers" },
-  { value: "6", label: "Stage delivery methodology", icon: "refresh" },
-  { value: "9", label: "Target client segments", icon: "users" },
-  { value: "8", label: "Partnership categories", icon: "handshake" },
+export function ProcessTrace() {
+  return (
+    <ol className="grid lg:grid-cols-6 lg:gap-x-6">
+      {processSteps.map((step, i) => {
+        const last = i === processSteps.length - 1;
+        return (
+          <li key={step.title} className="relative flex gap-5 pb-7 last:pb-0 lg:block lg:pb-0">
+            {!last && (
+              <span
+                className="absolute top-6 bottom-0 left-[0.6875rem] w-0.5 bg-brand-500/35 lg:top-[0.6875rem] lg:right-[-1.5rem] lg:bottom-auto lg:left-6 lg:h-0.5 lg:w-auto"
+                aria-hidden="true"
+              />
+            )}
+            <span
+              className={`relative block h-6 w-6 shrink-0 rounded-full border-[5px] bg-white ${
+                last ? "border-leaf-600" : "border-brand-600"
+              }`}
+              aria-hidden="true"
+            />
+            <div className="lg:mt-5">
+              <h3 className="font-display leading-snug font-bold text-navy-900">{step.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.short}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* At a glance: verifiable company facts in one ruled bar.             */
+/* ------------------------------------------------------------------ */
+
+const facts = [
+  { label: "Registered with", value: "Rwanda Development Board" },
+  { label: "Incorporated", value: "December 2026" },
+  { label: "Head office", value: "Nyarutarama, Kigali" },
+  { label: "Business areas", value: "Seven, all registered" },
 ];
 
-export function AtAGlance({ tone = "light" }: { tone?: "light" | "dark" }) {
-  const dark = tone === "dark";
+export function AtAGlance() {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-      {facts.map((f) => (
-        <li
-          key={f.label}
-          className={`rounded-2xl p-5 ${dark ? "bg-white/5 ring-1 ring-white/10" : "bg-white shadow-lg shadow-navy-900/5 ring-1 ring-line"}`}
-        >
-          <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${dark ? "bg-leaf-500/15 text-leaf-500" : "bg-brand-50 text-brand-600"}`}>
-            <Icon name={f.icon} className="h-5 w-5" />
-          </span>
-          <p className={`mt-4 font-display text-3xl font-extrabold ${dark ? "text-white" : "text-navy-900"}`}>
-            {f.value}
-          </p>
-          <p className={`mt-1 text-sm ${dark ? "text-white/65" : "text-muted"}`}>{f.label}</p>
-        </li>
-      ))}
-    </ul>
+    <section aria-label="Company facts" className="border-b border-line bg-white">
+      <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-6 py-7 lg:grid-cols-4 lg:py-8">
+        {facts.map((f) => (
+          <div key={f.label}>
+            <dt className="text-sm text-muted">{f.label}</dt>
+            <dd className="mt-1 font-display text-sm font-bold text-navy-900 sm:text-lg">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
