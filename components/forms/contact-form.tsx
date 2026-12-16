@@ -3,8 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClass } from "@/components/ui";
-import { topics } from "@/lib/services";
-import { company, formEndpoint } from "@/lib/site";
+import { company } from "@/content/company";
+import { topics } from "@/content/services";
+import { formEndpoint } from "@/lib/config";
 
 type Field = "name" | "email" | "topic" | "message";
 type Errors = Partial<Record<Field, string>>;

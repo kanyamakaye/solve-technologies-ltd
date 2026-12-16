@@ -1,17 +1,10 @@
 import Link from "next/link";
-import { company, contactHref, navigation } from "@/lib/site";
+import { company, footerLinks } from "@/content/company";
 
 async function getCurrentYear() {
   "use cache";
   return new Date().getFullYear();
 }
-
-const links = [
-  { href: "/", label: "Home" },
-  ...navigation,
-  { href: contactHref, label: "Contact" },
-  { href: "/privacy/", label: "Privacy notice" },
-];
 
 export async function SiteFooter() {
   const year = await getCurrentYear();
@@ -44,7 +37,7 @@ export async function SiteFooter() {
         <nav aria-label="Footer">
           <h2 className="font-heading text-small font-[650] text-white">Pages</h2>
           <ul className="mt-2">
-            {links.map((l) => (
+            {footerLinks.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

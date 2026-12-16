@@ -29,9 +29,19 @@ npm run lint
 
 ## Editing content
 
-- Company details, navigation, stages, values and registration facts: `lib/site.ts`.
-- Service copy (list, service pages, homepage problems, form topics): `lib/services.ts`.
-- Design tokens (colours, type sizes, spacing): the `@theme` block in `app/globals.css`.
+All copy lives in `content/`, so wording changes never touch components:
+
+- `content/company.ts`: company facts, navigation, client types, registration table
+- `content/services.ts`: each service's summary, introduction, inclusions, fit, deliverables, questions and related services; homepage problems; form topics
+- `content/process.ts`: the six delivery stages, working principles and general questions
+- `content/about.ts`: overview, vision, mission, values, differences, priorities, governance, partnerships
+- `content/privacy.ts`: privacy notice (draft)
+
+Code is organised as:
+
+- `lib/routes.ts` (every internal URL) and `lib/config.ts` (environment settings)
+- `components/layout` (header, footer), `components/sections` (page sections), `components/forms` (contact form), `components/ui.tsx` (container, buttons, links)
+- Design tokens (colours, type sizes, spacing): the `@theme` block in `app/globals.css`
 
 ## Configuration
 

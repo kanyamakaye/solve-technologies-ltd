@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import { buttonClass } from "@/components/ui";
-import { serviceHref, services } from "@/lib/services";
 import Link from "next/link";
+import { buttonClass } from "@/components/ui";
+import { services } from "@/content/services";
+import { serviceHref } from "@/lib/routes";
 
 const items = services.filter((s) => s.problem && s.answer);
 const noop = () => () => {};

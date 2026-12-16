@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk, Source_Sans_3 } from "next/font/google";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { company, siteUrl } from "@/lib/site";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { company } from "@/content/company";
+import { siteUrl } from "@/lib/config";
 import "./globals.css";
 
 // Self-hosted at build time: the font files are served by this site, not Google.

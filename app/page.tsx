@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { ContactBand, ServiceList, StageList } from "@/components/blocks";
-import { ProblemPicker } from "@/components/problem-picker";
+import { ContactBand } from "@/components/sections/contact-band";
+import { DividedList } from "@/components/sections/divided-list";
+import { ProblemPicker } from "@/components/sections/problem-picker";
+import { SectionHeading } from "@/components/sections/section-heading";
+import { ServiceList } from "@/components/sections/service-list";
+import { StageNames } from "@/components/sections/stage-list";
 import { Container, Section, TextLink } from "@/components/ui";
-import { company } from "@/lib/site";
+import { audiences, company } from "@/content/company";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: routes.home },
 };
 
 export default function HomePage() {
@@ -20,33 +25,39 @@ export default function HomePage() {
       </section>
 
       <Section aria-labelledby="services-title">
-        <h2 id="services-title" className="text-h2">
-          Seven services, one technology partner
-        </h2>
+        <SectionHeading
+          id="services-title"
+          title="Seven services, one technology partner"
+          lead="From planning a system to hosting it, each service can stand alone or work with the others."
+        />
         <div className="mt-12">
           <ServiceList />
         </div>
       </Section>
 
       <Section tone="mist" aria-labelledby="process-title">
-        <h2 id="process-title" className="text-h2">
-          We start with your problem, not the software
-        </h2>
+        <SectionHeading
+          id="process-title"
+          title="We start with your problem, not the software"
+          lead="Every project moves through the same six stages, so you always know what has been agreed and what comes next."
+        />
         <div className="mt-12">
-          <StageList names />
+          <StageNames />
         </div>
         <p className="mt-8">
-          <TextLink href="/how-we-work/">See how we work</TextLink>
+          <TextLink href={routes.howWeWork}>See how we work</TextLink>
         </p>
       </Section>
 
       <Section aria-labelledby="audience-title">
-        <h2 id="audience-title" className="text-h2">
-          For public institutions, businesses and NGOs
-        </h2>
-        <p className="mt-6 max-w-measure text-lead text-muted">
-          We work with government institutions, companies, SMEs, schools, NGOs and startups.
-        </p>
+        <SectionHeading
+          id="audience-title"
+          title="For public institutions, businesses and NGOs"
+          lead="We work with organisations at every stage of digital development, from first technology plans to connecting established systems."
+        />
+        <div className="mt-12">
+          <DividedList items={audiences} />
+        </div>
       </Section>
 
       <ContactBand />

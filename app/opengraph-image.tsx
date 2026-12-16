@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { company } from "@/lib/site";
+import { company } from "@/content/company";
 
 // 1200 × 630 sharing image, generated once at build time.
 export const alt = `${company.shortName}: What do you need to solve?`;

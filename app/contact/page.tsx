@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
+import { ContactForm } from "@/components/forms/contact-form";
 import { Container } from "@/components/ui";
-import { company } from "@/lib/site";
+import { company } from "@/content/company";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: `Tell us what you need to solve. Call ${company.phone} or send an enquiry.`,
-  alternates: { canonical: "/contact/" },
+  alternates: { canonical: routes.contact },
 };
 
 const detailLink = "font-semibold text-leaf underline underline-offset-4 hover:text-pine break-words";

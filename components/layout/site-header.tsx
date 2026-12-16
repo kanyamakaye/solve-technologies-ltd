@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { company, contactHref, navigation } from "@/lib/site";
+import { company, navigation } from "@/content/company";
+import { routes } from "@/lib/routes";
 import { buttonClass } from "@/components/ui";
 import logo from "@/public/logo-header.png";
 
@@ -77,11 +78,11 @@ export function SiteHeader() {
             })}
             <li className="border-t border-line pt-4 md:border-0 md:pt-0">
               <Link
-                href={contactHref}
+                href={routes.contact}
                 onClick={close}
-                aria-current={isCurrent(contactHref) ? "page" : undefined}
+                aria-current={isCurrent(routes.contact) ? "page" : undefined}
                 className={`${buttonClass.light} w-full md:w-auto ${
-                  isCurrent(contactHref) ? "underline decoration-2 underline-offset-4" : ""
+                  isCurrent(routes.contact) ? "underline decoration-2 underline-offset-4" : ""
                 }`}
               >
                 Contact us
