@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
-import { navigation, siteUrl } from "@/lib/site";
+import { contactHref, navigation, siteUrl } from "@/lib/site";
+import { serviceHref, services } from "@/lib/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return navigation.map((item) => ({
-    url: new URL(item.href, siteUrl).toString(),
+  const paths = [
+    "/",
+    ...navigation.map((n) => n.href),
+    ...services.map((s) => serviceHref(s.slug)),
+    contactHref,
+    "/privacy/",
+  ];
+  return paths.map((path) => ({
+    url: new URL(path, siteUrl).toString(),
     changeFrequency: "monthly",
-    priority: item.href === "/" ? 1 : 0.8,
+    priority: path === "/" ? 1 : 0.7,
   }));
 }

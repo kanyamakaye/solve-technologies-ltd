@@ -1,241 +1,86 @@
-import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { Icon, type IconName } from "@/components/icons";
-import { targetMarkets } from "@/lib/site";
+import type { ComponentProps, ReactNode } from "react";
 
-export function Container({
-  children,
+/** Content stops at 1200 px; the side margins grow from 20 to 40 px. */
+export function Container({ className = "", children }: { className?: string; children: ReactNode }) {
+  return <div className={`mx-auto box-content max-w-page px-gutter ${className}`}>{children}</div>;
+}
+
+const tones = {
+  white: "bg-white",
+  mist: "bg-mist",
+  pine: "on-pine bg-pine text-white",
+} as const;
+
+export function Section({
+  tone = "white",
   className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return <div className={`mx-auto max-w-7xl px-6 ${className}`}>{children}</div>;
-}
-
-export function Eyebrow({
   children,
-  tone = "light",
-}: {
-  children: ReactNode;
-  tone?: "light" | "dark";
-}) {
+  ...props
+}: { tone?: keyof typeof tones; className?: string; children: ReactNode } & Omit<
+  ComponentProps<"section">,
+  "className" | "children"
+>) {
   return (
-    <p className={`text-xs font-bold tracking-[0.14em] uppercase ${tone === "dark" ? "text-leaf-300" : "text-brand-600"}`}>
-      {children}
-    </p>
+    <section className={`py-section ${tones[tone]} ${className}`} {...props}>
+      <Container>{children}</Container>
+    </section>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  intro,
-  align = "left",
-  tone = "light",
-}: {
-  eyebrow?: string;
-  title: ReactNode;
-  intro?: ReactNode;
-  align?: "left" | "center";
-  tone?: "light" | "dark";
-}) {
-  const centered = align === "center";
-  return (
-    <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
-      <h2
-        className={`${eyebrow ? "mt-3" : ""} font-display text-3xl leading-tight font-bold text-balance sm:text-4xl ${
-          tone === "dark" ? "text-white" : "text-navy-900"
-        }`}
-      >
-        {title}
-      </h2>
-      {intro && (
-        <p
-          className={`mt-5 text-lg leading-relaxed text-pretty ${
-            tone === "dark" ? "text-white/90" : "text-muted"
-          }`}
-        >
-          {intro}
-        </p>
-      )}
-    </div>
-  );
-}
+/** Filled button: leaf on light backgrounds, marigold on pine. Use one per section. */
+export const buttonClass = {
+  light:
+    "inline-flex min-h-12 items-center justify-center rounded-control bg-leaf px-6 py-2 text-center font-semibold text-white transition-colors hover:bg-pine",
+  pine:
+    "inline-flex min-h-12 items-center justify-center rounded-control bg-marigold px-6 py-2 text-center font-semibold text-pine transition-colors hover:bg-white",
+} as const;
 
 export function ButtonLink({
   href,
+  on = "light",
+  className = "",
   children,
-  variant = "primary",
-  label,
-}: {
-  href: string;
-  /** Accessible name, when the visible text alone is ambiguous. */
-  label?: string;
-  children: ReactNode;
-  variant?: "primary" | "secondary" | "accent" | "ghost-dark";
-}) {
-  const styles = {
-    primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
-    secondary: "bg-white text-navy-900 ring-1 ring-line hover:ring-brand-500 hover:text-brand-600",
-    accent: "bg-leaf-300 text-navy-950 hover:bg-white",
-    "ghost-dark": "bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/15",
-  }[variant];
+  ...props
+}: { href: string; on?: keyof typeof buttonClass; className?: string; children: ReactNode } & Omit<
+  ComponentProps<typeof Link>,
+  "href" | "className" | "children"
+>) {
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${styles}`}
-    >
+    <Link href={href} className={`${buttonClass[on]} ${className}`} {...props}>
       {children}
-      <Icon name="arrowRight" className="h-4 w-4" />
     </Link>
   );
 }
 
-export function IconBadge({
-  name,
-  tone = "brand",
-  size = "md",
+/** A second action is a plain link, never a second button. */
+export const linkClass = {
+  light: "font-semibold text-leaf underline decoration-1 underline-offset-4 hover:text-pine hover:decoration-2",
+  pine: "font-semibold text-white underline decoration-1 underline-offset-4 hover:decoration-2",
+} as const;
+
+export function TextLink({
+  href,
+  on = "light",
+  children,
 }: {
-  name: IconName;
-  tone?: "brand" | "leaf" | "navy";
-  size?: "sm" | "md";
+  href: string;
+  on?: keyof typeof linkClass;
+  children: ReactNode;
 }) {
-  const tones = {
-    brand: "bg-brand-50 text-brand-600",
-    leaf: "bg-leaf-50 text-leaf-600",
-    navy: "bg-navy-900 text-white",
-  }[tone];
-  const sizes = size === "sm" ? "h-10 w-10 rounded-lg" : "h-12 w-12 rounded-xl";
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center ${sizes} ${tones}`}>
-      <Icon name={name} className={size === "sm" ? "h-5 w-5" : "h-6 w-6"} />
-    </span>
+    <Link href={href} className={linkClass[on]}>
+      {children}
+    </Link>
   );
 }
 
-/** Photo cut on the logo's slant. Sits beside hero copy on desktop. */
-export function SlantPhoto({
-  image,
-  className = "",
-  position = "object-center",
-}: {
-  image: { src: StaticImageData; alt: string };
-  className?: string;
-  position?: string;
-}) {
+/** Page heading and lead paragraph for every page except Home. */
+export function PageIntro({ title, lead }: { title: string; lead?: ReactNode }) {
   return (
-    <div className={`overflow-hidden ${className}`}>
-      <div className="clip-slant absolute inset-0">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          placeholder="blur"
-          sizes="(min-width: 1024px) 55vw, 100vw"
-          className={`object-cover ${position}`}
-        />
-      </div>
-    </div>
-  );
-}
-
-export function PageHero({
-  eyebrow,
-  title,
-  intro,
-  crumb,
-  image,
-}: {
-  eyebrow?: string;
-  title: ReactNode;
-  intro: ReactNode;
-  crumb: string;
-  image?: { src: StaticImageData; alt: string };
-}) {
-  return (
-    <section className="relative overflow-hidden bg-brand-700">
-      {image && <SlantPhoto image={image} className="absolute inset-y-0 right-0 hidden w-[44%] lg:block" />}
-      <Container className="relative py-12 sm:py-16 lg:py-20">
-        <div className="lg:max-w-[54%]">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/85">
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/" className="underline-offset-4 hover:text-white hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-white">
-                {crumb}
-              </li>
-            </ol>
-          </nav>
-          {eyebrow && (
-            <div className="mt-8">
-              <Eyebrow tone="dark">{eyebrow}</Eyebrow>
-            </div>
-          )}
-          <h1
-            className={`${eyebrow ? "mt-3" : "mt-8"} font-display text-3xl leading-[1.12] font-bold text-balance text-white sm:text-4xl xl:text-5xl`}
-          >
-            {title}
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-white/90 sm:text-lg">{intro}</p>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/** Client segments as a ruled list. Shared by the home and approach pages. */
-export function MarketList() {
-  return (
-    <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2 sm:gap-y-7 lg:grid-cols-3">
-      {targetMarkets.map((m) => (
-        <li key={m.title} className="flex items-center gap-4">
-          <Icon name={m.icon} className="h-5 w-5 shrink-0 text-brand-600" />
-          <span className="text-sm font-medium text-navy-900 sm:text-base">{m.title}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function CtaBanner({
-  title = "Ready to solve your next technology challenge?",
-  text = "Tell us about your objectives. We will work with you to design a practical, reliable and scalable solution.",
-  secondary = { href: "/services", label: "Explore Services" },
-}: {
-  title?: string;
-  text?: string;
-  secondary?: { href: string; label: string };
-}) {
-  return (
-    <section className="py-16 sm:py-24">
-      <Container>
-        <div className="rounded-2xl bg-brand-700 px-6 py-10 sm:px-14 sm:py-14">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold text-balance text-white sm:text-4xl">
-                {title}
-              </h2>
-              <p className="mt-4 text-lg text-white/90">{text}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/contact" variant="accent">Contact Us</ButtonLink>
-              <ButtonLink href={secondary.href} variant="ghost-dark">
-                {secondary.label}
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <Container className="pt-section">
+      <h1 className="max-w-[20ch] text-h1 text-ink">{title}</h1>
+      {lead && <p className="mt-6 max-w-measure text-lead text-muted">{lead}</p>}
+    </Container>
   );
 }

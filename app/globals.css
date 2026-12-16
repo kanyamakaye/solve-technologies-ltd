@@ -1,76 +1,118 @@
 @import "tailwindcss";
 
-/* Brand palette sampled from the Solve Technologies logo. */
+/*
+ * Design tokens (enhance.md, section 7). Every colour, size and space comes
+ * from here; components use the matching utilities (bg-pine, text-h2,
+ * py-section, rounded-control) and never their own hex values.
+ */
 @theme {
-  --color-navy-950: #04122b;
-  --color-navy-900: #0a2350;
-  --color-navy-700: #173d80;
-  --color-brand-50: #eef6ff;
-  --color-brand-100: #d9eaff;
-  --color-brand-500: #1a7fe8;
-  --color-brand-600: #1268cc;
-  --color-brand-700: #0f55a6;
-  --color-leaf-50: #effaef;
-  --color-leaf-300: #8be58f;
-  --color-leaf-500: #22a82a;
-  --color-leaf-600: #177a1d;
-  --color-ink: #0f172a;
-  --color-muted: #52607a;
-  --color-line: #e3e8f0;
-  --color-paper: #f6f8fc;
+  /* Colour */
+  --color-pine: #0e4238;
+  --color-leaf: #14705c;
+  --color-marigold: #f2b441;
+  --color-mist: #edf3f0;
+  --color-white: #ffffff;
+  --color-ink: #17231f; /* spec: --text */
+  --color-muted: #52635c;
+  --color-on-pine: #cfe0d9;
+  --color-line: #c6d3cd;
+  --color-control: #6f8078;
+  --color-error: #b3261e;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, sans-serif;
+  /* Type */
+  --font-heading: var(--font-schibsted), Arial, sans-serif;
+  --font-body: var(--font-source-sans), Arial, sans-serif;
+  --text-small: 1rem;
+  --text-small--line-height: 1.6;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.5;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-h2--line-height: 1.12;
+  --text-h1: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+  --text-h1--line-height: 1.12;
+
+  /* Space: Tailwind's 2, 4, 6, 8, 12 and 16 give 8, 16, 24, 32, 48 and 64 px. */
+  --spacing-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Shape and layout */
+  --radius-control: 6px;
+  --container-page: 75rem;
+  --container-measure: 65ch;
+
+  /* Breakpoints used by the spec: 768, 960 and 1200 px. */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 60rem;
+  --breakpoint-xl: 75rem;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-@keyframes nav-progress {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
-}
-
-body {
-  background: #ffffff;
-  color: var(--color-ink);
-}
-
-::selection {
-  background: var(--color-brand-100);
-  color: var(--color-navy-900);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-brand-500);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Hero photo edge, cut on the same slant as the logo mark. */
-.clip-slant {
-  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
-}
-
-@media (width >= 64rem) {
-  .clip-slant {
-    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
+
+  body {
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-pine);
+  }
+
+  /* Keyboard focus: 3 px outline with a 3 px gap; marigold on pine. */
+  :focus-visible {
+    outline: 3px solid var(--color-pine);
+    outline-offset: 3px;
+  }
+  .on-pine :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+}
+
+/* Without JavaScript, script-only controls are hidden and every
+   menu link and picker answer stays visible. */
+html:not(.js) .js-only {
+  display: none;
+}
+
+.js .picker-panel:not([data-active]) {
+  display: none;
+}
+
+@media (width < 48rem) {
+  .js [data-menu="closed"] {
+    display: none;
+  }
+}
+
+/* Only visitor-caused changes move; honour reduced motion for those too. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
 }

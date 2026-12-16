@@ -1,252 +1,249 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
-import { Icon } from "@/components/icons";
-import { Spinner } from "@/components/spinner";
-import { company, services } from "@/lib/site";
+import { Suspense, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { buttonClass } from "@/components/ui";
+import { topics } from "@/lib/services";
+import { company, formEndpoint } from "@/lib/site";
 
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Field = "name" | "email" | "topic" | "message";
+type Errors = Partial<Record<Field, string>>;
+type Status = "idle" | "sending" | "sent" | "failed";
 
-const inputClass =
-  "mt-2 block w-full rounded-xl border border-[#8592a8] bg-white px-4 py-3 text-base text-ink placeholder:text-muted/85 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none aria-[invalid=true]:border-red-500";
+const messages: Record<Field, string> = {
+  name: "Enter your full name.",
+  email: "Enter an email address, such as name@example.com.",
+  topic: "Choose a topic.",
+  message: "Describe what you need in a sentence or two.",
+};
+const order: Field[] = ["name", "email", "topic", "message"];
 
-/** Topic dropdown. `/contact?topic=<service slug>` preselects an option. */
-function TopicField({ topic = "" }: { topic?: string }) {
-  const selected =
-    topic === "partnership" ? "Partnership" : (services.find((s) => s.slug === topic)?.title ?? "");
+const control =
+  "mt-2 block min-h-12 w-full rounded-control border border-control bg-white px-4 py-3 text-body text-ink hover:border-pine aria-[invalid=true]:border-2 aria-[invalid=true]:border-error";
+
+function validate(data: FormData): Errors {
+  const get = (k: string) => String(data.get(k) ?? "").trim();
+  const errors: Errors = {};
+  if (!get("name")) errors.name = messages.name;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) errors.email = messages.email;
+  if (!topics.some((t) => t.value === get("topic"))) errors.topic = messages.topic;
+  if (get("message").length < 2) errors.message = messages.message;
+  return errors;
+}
+
+function Label({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
   return (
-    <span className="relative block">
-      {/* Keyed so a new ?topic= replaces the choice if this page was kept alive. */}
-      <select
-        key={selected}
-        id="topic"
-        name="topic"
-        className={`${inputClass} appearance-none pr-11`}
-        defaultValue={selected}
-      >
-        <option value="">General enquiry</option>
-        {services.map((s) => (
-          <option key={s.slug} value={s.title}>
-            {s.title}
-          </option>
-        ))}
-        <option value="Partnership">Partnership &amp; collaboration</option>
-      </select>
-      <Icon
-        name="chevronDown"
-        className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-muted"
-      />
-    </span>
+    <label htmlFor={htmlFor} className="block font-semibold">
+      {children}
+      {optional && <span className="font-normal text-muted"> (optional)</span>}
+    </label>
   );
 }
 
-function TopicFromUrl() {
-  return <TopicField topic={useSearchParams().get("topic") ?? ""} />;
-}
-
-function FieldError({ id, children }: { id: string; children?: string }) {
-  if (!children) return null;
+function FieldError({ field, errors }: { field: Field; errors: Errors }) {
+  if (!errors[field]) return null;
   return (
-    <p id={id} className="mt-1.5 text-sm font-medium text-red-700">
-      {children}
+    <p id={`${field}-error`} className="mt-2 font-semibold text-error">
+      <span className="sr-only">Error: </span>
+      {errors[field]}
     </p>
   );
 }
 
-/**
- * Enquiry form. With no mail service configured yet, it composes a
- * pre-filled email in the visitor's mail app addressed to the company.
- */
+function TopicSelect({ topic, errors }: { topic: string; errors: Errors }) {
+  const preset = topics.some((t) => t.value === topic) ? topic : "";
+  return (
+    <select
+      key={preset}
+      id="topic"
+      name="topic"
+      required
+      defaultValue={preset}
+      aria-invalid={!!errors.topic}
+      aria-describedby={errors.topic ? "topic-error" : undefined}
+      className={control}
+    >
+      <option value="">Choose a topic</option>
+      {topics.map((t) => (
+        <option key={t.value} value={t.value}>
+          {t.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** `/contact/?topic=data-management` opens the form with that topic chosen. */
+function TopicFromUrl({ errors }: { errors: Errors }) {
+  return <TopicSelect topic={useSearchParams().get("topic") ?? ""} errors={errors} />;
+}
+
 export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const sending = useRef(false);
+  const summary = useRef<HTMLDivElement>(null);
+  const result = useRef<HTMLDivElement>(null);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return; // a second click does nothing
     const form = e.currentTarget;
     const data = new FormData(form);
-    const get = (k: string) => String(data.get(k) ?? "").trim();
 
-    const next: Errors = {};
-    if (!get("name")) next.name = "Please enter your name.";
-    if (!/^\S+@\S+\.\S+$/.test(get("email"))) next.email = "Please enter a valid email address.";
-    if (get("message").length < 10) next.message = "Please tell us a little more (at least 10 characters).";
-    setErrors(next);
-    const firstInvalid = Object.keys(next)[0];
-    if (firstInvalid) {
-      form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+    const found = validate(data);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      setStatus("idle");
+      requestAnimationFrame(() => summary.current?.focus());
       return;
     }
 
-    const topic = get("topic") || "General enquiry";
-    const subject = `${topic} – enquiry from ${get("name")}`;
-    const details = [
-      `Name: ${get("name")}`,
-      get("organization") && `Organization: ${get("organization")}`,
-      `Email: ${get("email")}`,
-      get("phone") && `Phone: ${get("phone")}`,
-      `Topic: ${topic}`,
-    ].filter(Boolean);
-    const body = `${details.join("\n")}\n\n${get("message")}`;
-
-    setSubmitting(true);
-    setSent(null);
-    setCopied(false);
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    // Give the mail app a moment to open before confirming.
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSent(`${subject}\n\n${body}`);
-    }, 1200);
-  }
-
-  // Clear a field's error as soon as the visitor starts fixing it.
-  function onInput(e: FormEvent<HTMLFormElement>) {
-    const { name } = e.target as HTMLInputElement;
-    if (name in errors) setErrors((prev) => ({ ...prev, [name]: undefined }));
-  }
-
-  async function copyMessage() {
-    if (!sent) return;
-    try {
-      await navigator.clipboard.writeText(sent);
-      setCopied(true);
-    } catch {
-      setCopied(false);
+    sending.current = true;
+    setStatus("sending");
+    let ok = false;
+    if (formEndpoint) {
+      try {
+        const res = await fetch(formEndpoint, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+        ok = res.ok;
+      } catch {
+        ok = false;
+      }
     }
+    sending.current = false;
+    if (ok) form.reset();
+    setStatus(ok ? "sent" : "failed");
+    requestAnimationFrame(() => result.current?.focus());
   }
+
+  // Clear a field's error as soon as the visitor changes it.
+  function onChange(e: FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name as Field;
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+  }
+
+  const errorFields = order.filter((f) => errors[f]);
+  const busy = status === "sending";
 
   return (
-    <form onSubmit={onSubmit} onInput={onInput} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form
+      action={formEndpoint || undefined}
+      method="post"
+      onSubmit={onSubmit}
+      onChange={onChange}
+      noValidate
+      aria-labelledby="enquiry-title"
+    >
+      {errorFields.length > 0 && (
+        <div
+          ref={summary}
+          tabIndex={-1}
+          role="alert"
+          className="mb-8 border-l-4 border-error bg-white p-6"
+        >
+          <h3 className="text-h3 text-error">
+            {errorFields.length === 1 ? "Correct 1 field to send your message" : `Correct ${errorFields.length} fields to send your message`}
+          </h3>
+          <ul className="mt-4 list-disc space-y-2 pl-6">
+            {errorFields.map((f) => (
+              <li key={f}>
+                <a href={`#${f}`} className="font-semibold text-error underline underline-offset-4">
+                  {errors[f]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="space-y-6">
         <div>
-          <label htmlFor="name" className="text-sm font-semibold text-navy-900">
-            Full name <span className="font-normal text-muted">(required)</span>
-          </label>
+          <Label htmlFor="name">Full name</Label>
           <input
             id="name"
             name="name"
+            type="text"
             autoComplete="name"
             required
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className={inputClass}
-            placeholder="Jane Doe"
+            className={control}
           />
-          <FieldError id="name-error">{errors.name}</FieldError>
+          <FieldError field="name" errors={errors} />
         </div>
+
         <div>
-          <label htmlFor="organization" className="text-sm font-semibold text-navy-900">
-            Organization
-          </label>
-          <input id="organization" name="organization" autoComplete="organization" className={inputClass} placeholder="Company or institution" />
-        </div>
-        <div>
-          <label htmlFor="email" className="text-sm font-semibold text-navy-900">
-            Email address <span className="font-normal text-muted">(required)</span>
-          </label>
+          <Label htmlFor="email">Email address</Label>
           <input
             id="email"
             name="email"
             type="email"
             autoComplete="email"
+            spellCheck={false}
             required
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className={inputClass}
-            placeholder="you@example.com"
+            className={control}
           />
-          <FieldError id="email-error">{errors.email}</FieldError>
+          <FieldError field="email" errors={errors} />
         </div>
+
         <div>
-          <label htmlFor="phone" className="text-sm font-semibold text-navy-900">
+          <Label htmlFor="phone" optional>
             Phone number
-          </label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputClass} placeholder="+250 7XX XXX XXX" />
+          </Label>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" className={control} />
+        </div>
+
+        <div>
+          <Label htmlFor="topic">What is this about?</Label>
+          <Suspense fallback={<TopicSelect topic="" errors={errors} />}>
+            <TopicFromUrl errors={errors} />
+          </Suspense>
+          <FieldError field="topic" errors={errors} />
+        </div>
+
+        <div>
+          <Label htmlFor="message">What do you need to solve?</Label>
+          <textarea
+            id="message"
+            name="message"
+            rows={6}
+            required
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? "message-error" : undefined}
+            className={control}
+          />
+          <FieldError field="message" errors={errors} />
         </div>
       </div>
 
-      <div>
-        <label htmlFor="topic" className="text-sm font-semibold text-navy-900">
-          How can we help?
-        </label>
-        <Suspense fallback={<TopicField />}>
-          <TopicFromUrl />
-        </Suspense>
-      </div>
+      <button
+        type="submit"
+        aria-disabled={busy}
+        className={`${buttonClass.light} mt-8 w-full sm:w-auto ${busy ? "cursor-wait opacity-65 hover:bg-leaf" : ""}`}
+      >
+        {busy ? "Sending message" : "Send message"}
+      </button>
 
-      <div>
-        <label htmlFor="message" className="text-sm font-semibold text-navy-900">
-          Project details <span className="font-normal text-muted">(required)</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={6}
-          required
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "message-error" : undefined}
-          className={inputClass}
-          placeholder="Tell us about your objectives, challenges and timeline."
-        />
-        <FieldError id="message-error">{errors.message}</FieldError>
-      </div>
-
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted">
-          Submitting opens your email app with your message ready to send.
-        </p>
-        <button
-          type="submit"
-          disabled={submitting}
-          aria-busy={submitting}
-          className="inline-flex min-w-44 items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:cursor-wait disabled:opacity-80"
-        >
-          {submitting ? (
-            <>
-              <Spinner />
-              Preparing email…
-            </>
-          ) : (
-            <>
-              Send Enquiry
-              <Icon name="arrowRight" className="h-4 w-4" />
-            </>
-          )}
-        </button>
-      </div>
-
-      <div role="status">
-        {sent && (
-          <div className="rounded-xl bg-leaf-50 p-5 text-sm leading-relaxed text-navy-900">
-            <p className="font-semibold">Press send in your email app to finish.</p>
-            <p className="mt-1">
-              If it didn&apos;t open, copy your message and email it to{" "}
-              <span className="font-medium break-all">{company.email}</span>, or send it on{" "}
-              <a
-                href={company.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium whitespace-nowrap underline"
-              >
-                WhatsApp
-              </a>
-              .
-            </p>
-            <button
-              type="button"
-              onClick={copyMessage}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold text-navy-900 ring-1 ring-line transition-colors hover:text-brand-600 hover:ring-brand-500"
-            >
-              <Icon name={copied ? "tick" : "file"} className="h-4 w-4" />
-              {copied ? "Message copied" : "Copy message"}
-            </button>
-          </div>
+      <div ref={result} tabIndex={-1} aria-live="polite" className="mt-6 empty:hidden">
+        {status === "sent" && (
+          <p className="border-l-4 border-leaf bg-mist p-6 font-semibold">
+            Message sent. We will reply to the email address you gave.
+          </p>
+        )}
+        {status === "failed" && (
+          <p role="alert" className="border-l-4 border-error bg-white p-6 font-semibold text-error">
+            Your message was not sent. Your text is still here. Try again, or call{" "}
+            <a href={company.phoneHref} className="whitespace-nowrap underline underline-offset-4">
+              {company.phone}
+            </a>
+            .
+          </p>
         )}
       </div>
     </form>

@@ -1,18 +1,22 @@
-# SOLVE TECHNOLOGIES LTD — Corporate Website
+# Solve Technologies website
 
-Official website for SOLVE TECHNOLOGIES LTD (Kigali, Rwanda), built with Next.js 16 (App Router), React 19 and Tailwind CSS 4. Content is based on the company profile in `Documentation.md`.
+Website for Solve Technologies Ltd (Kigali, Rwanda), built to the specification in `enhance.md` with Next.js 16 (App Router), React 19 and Tailwind CSS 4.
+
+The homepage opens with "What do you need to solve?" and a list of common problems; choosing one shows the matching service.
 
 ## Pages
 
-| Route           | Content                                                                 |
-| --------------- | ----------------------------------------------------------------------- |
-| `/`             | Hero, highlights, vision & mission, services, approach, sectors, values |
-| `/about`        | Overview, company registration details, values, governance, objectives  |
-| `/services`     | The seven registered business areas in detail                           |
-| `/approach`     | Six-stage delivery process, positioning, target markets, why us         |
-| `/partnerships` | Partnership types and collaboration benefits                            |
-| `/investors`    | Investment thesis, revenue streams, growth roadmap, governance          |
-| `/contact`      | Contact channels and enquiry form                                       |
+| Route                | Content                                                      |
+| -------------------- | ------------------------------------------------------------ |
+| `/`                  | Problem picker, services, stages, who we work with, contact  |
+| `/services/`         | All seven services                                           |
+| `/services/[slug]/`  | One service: what it includes, how a project runs            |
+| `/how-we-work/`      | The six delivery stages                                      |
+| `/about/`            | Company, vision, leadership, values, partnerships, registration |
+| `/contact/`          | Enquiry form, phone, email, address                          |
+| `/privacy/`          | Privacy notice (draft: have it checked before launch)        |
+
+`/approach`, `/partnerships` and `/investors` from the previous site redirect to their new homes.
 
 ## Development
 
@@ -25,16 +29,16 @@ npm run lint
 
 ## Editing content
 
-All company text (services, values, contact details, registration info) lives in one file: `lib/site.ts`. Update it there and every page reflects the change.
-
-## Images & infographics
-
-- Logo, favicon and brand mark: `public/logo.png`, `public/logo-header.png` (no tagline, for small sizes), `public/mark.png`, `app/icon.png`, `app/apple-icon.png`.
-- Background photos are stored locally in `public/images/`. They come from Unsplash under the Unsplash License, which allows free commercial use. Replace them with your own photos using the same file names.
-- Infographics (process cards, capability grid, delivery lifecycle, stats band) are in `components/infographics.tsx`. They are drawn in code, so they stay sharp and match the brand colours.
+- Company details, navigation, stages, values and registration facts: `lib/site.ts`.
+- Service copy (list, service pages, homepage problems, form topics): `lib/services.ts`.
+- Design tokens (colours, type sizes, spacing): the `@theme` block in `app/globals.css`.
 
 ## Configuration
 
-- `NEXT_PUBLIC_SITE_URL`: the public URL of the live site (for example `https://www.example.rw`). It is used for the sitemap, robots.txt and social sharing metadata. Defaults to `http://localhost:3000`.
-- Link to `/contact?topic=<service slug>#enquiry` (or `topic=partnership`) to open the form with that topic selected.
-- The enquiry form opens the visitor's email app with a pre-filled message to the company address. To receive submissions directly instead, connect an email service.
+- `NEXT_PUBLIC_SITE_URL`: the live site's URL, used for canonical links, the sitemap and sharing metadata. Defaults to `http://localhost:3000`.
+- `NEXT_PUBLIC_FORM_ENDPOINT`: where the contact form posts (a form service or a server function that emails the company inbox). Any 2xx reply counts as sent. It is visible in the browser, so never put a secret in it. Until it is set, the form always shows its "not sent" message with the phone number.
+- `/contact/?topic=<service slug>` (or `partnership`, `other`) opens the form with that topic chosen.
+
+## Before launch
+
+See "Confirm before launch" and "Launch checks" in `enhance.md`: the legal name, registration date, a company-domain email address, the street address, the logo as SVG, hosting readiness, the domain and the form inbox.

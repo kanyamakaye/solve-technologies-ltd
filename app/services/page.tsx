@@ -1,76 +1,22 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/icons";
-import { ServiceNav } from "@/components/service-nav";
-import { ButtonLink, Container, CtaBanner, PageHero } from "@/components/ui";
-import { photos, services } from "@/lib/site";
+import { ContactBand, ServiceList } from "@/components/blocks";
+import { Container, PageIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Software development and customization, data processing, IT infrastructure and hosting, systems analysis and design, web development, research and development, and software distribution.",
+    "Custom software, systems integration, data management, websites and apps, hosting, research and software supply for organisations in Rwanda.",
+  alternates: { canonical: "/services/" },
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        image={photos.servers}
-        crumb="Services"
-        title="Core business activities and services"
-        intro="SOLVE TECHNOLOGIES LTD operates across seven technology business areas, as reflected in its official company registration with the Rwanda Development Board."
-      />
-
-      <ServiceNav />
-
-      {services.map((s) => (
-        <section
-          key={s.slug}
-          id={s.slug}
-          aria-labelledby={`${s.slug}-title`}
-          className="scroll-mt-30 py-12 even:bg-brand-50 sm:py-16"
-        >
-          <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <Icon name={s.icon} className="h-8 w-8 text-brand-600" />
-              <h2
-                id={`${s.slug}-title`}
-                className="mt-4 font-display text-2xl leading-tight font-bold text-balance text-navy-900 sm:text-3xl"
-              >
-                {s.title}
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted sm:text-lg">{s.intro}</p>
-              <p className="mt-4 leading-relaxed font-medium text-navy-900">{s.outcome}</p>
-              <div className="mt-7 hidden lg:block">
-                <ButtonLink href={`/contact?topic=${s.slug}#enquiry`} variant="secondary">
-                  Discuss This Service
-                </ButtonLink>
-              </div>
-            </div>
-            <div className="lg:col-span-5 lg:pt-12">
-              <h3 className="font-display font-bold text-navy-900">{s.listLabel}</h3>
-              <ul className="mt-4 space-y-3">
-                {s.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3 leading-snug text-ink">
-                    <Icon name="tick" className="mt-0.5 h-4 w-4 shrink-0 text-leaf-600" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7 lg:hidden">
-                <ButtonLink href={`/contact?topic=${s.slug}#enquiry`} variant="secondary">
-                  Discuss This Service
-                </ButtonLink>
-              </div>
-            </div>
-          </Container>
-        </section>
-      ))}
-
-      <CtaBanner
-        title="Need a solution tailored to your organization?"
-        text="We combine our service areas into integrated solutions that fit your objectives, budget and operating environment."
-        secondary={{ href: "/approach", label: "See How We Work" }}
-      />
+      <PageIntro title="Services" lead="Choose a service to see what it includes." />
+      <Container className="pt-12 pb-section">
+        <ServiceList headingLevel="h2" />
+      </Container>
+      <ContactBand />
     </>
   );
 }
