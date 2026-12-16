@@ -1,8 +1,10 @@
 # Solve Technologies website
 
-Website for Solve Technologies Ltd (Kigali, Rwanda), built to the specification in `enhance.md` with Next.js 16 (App Router), React 19 and Tailwind CSS 4.
+Website for Solve Technologies Ltd (Kigali, Rwanda), built with Next.js 16 (App Router), React 19 and Tailwind CSS 4.
 
-The homepage opens with "What do you need to solve?" and a list of common problems; choosing one shows the matching service.
+- **Structure and copy** follow `enhance.md`: the homepage opens with "What do you need to solve?" and a problem picker that shows the matching service.
+- **Visual design** is modelled on oncg.rw: navy-to-blue sections with a star texture, centred headings with pill labels, gradient accent words (the logo's blue to green), icon tiles, rounded cards and buttons, dropdown navigation and curved section edges.
+- **Content** expands the company profile (`Documentation.md`) and makes no claims about clients, results or prices.
 
 ## Pages
 
@@ -41,7 +43,7 @@ Code is organised as:
 
 - `lib/routes.ts` (every internal URL) and `lib/config.ts` (environment settings)
 - `components/layout` (header, footer), `components/sections` (page sections), `components/forms` (contact form), `components/ui.tsx` (container, buttons, links)
-- Design tokens (colours, type sizes, spacing): the `@theme` block in `app/globals.css`
+- Design tokens (colours, fonts) and the space background, gradient text and no-JS rules: `app/globals.css`
 
 ## Configuration
 

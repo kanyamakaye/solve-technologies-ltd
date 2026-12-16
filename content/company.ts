@@ -4,7 +4,9 @@
 // date, a company-domain email address, the official street address form,
 // the logo as SVG, hosting readiness, the domain and the form inbox.
 
-import { routes } from "@/lib/routes";
+import type { IconName } from "@/components/icons";
+import { services } from "@/content/services";
+import { routes, serviceHref } from "@/lib/routes";
 
 export const company = {
   name: "Solve Technologies Ltd",
@@ -32,6 +34,33 @@ export const navigation = [
   { href: routes.about, label: "About" },
 ] as const;
 
+type Link = { href: string; label: string; text?: string };
+type Menu = Link | { label: string; items: Link[] };
+
+/** Header navigation, modelled on the reference site's dropdown menus. */
+export const menus: Menu[] = [
+  { href: routes.home, label: "Home" },
+  {
+    label: "Services",
+    items: [
+      ...services.map((s) => ({ href: serviceHref(s.slug), label: s.name })),
+      { href: routes.services, label: "All services" },
+    ],
+  },
+  { href: routes.howWeWork, label: "How we work" },
+  {
+    label: "Who we are",
+    items: [
+      { href: routes.about, label: "About us", text: "Who we are and what we do" },
+      { href: `${routes.about}#leadership`, label: "Leadership" },
+      { href: `${routes.about}#values`, label: "Our values" },
+      { href: `${routes.about}#partner`, label: "Partner with us" },
+      { href: `${routes.about}#registration`, label: "Company registration" },
+    ],
+  },
+  { href: routes.contact, label: "Contact us" },
+];
+
 export const footerLinks = [
   { href: routes.home, label: "Home" },
   ...navigation,
@@ -50,16 +79,16 @@ export const registration = [
 ] as const;
 
 /** Client types, from the company profile's target markets. */
-export const audiences = [
-  "Government institutions and public-sector organisations",
-  "Private companies and corporate organisations",
-  "Small and medium-sized enterprises (SMEs)",
-  "Financial and business service organisations",
-  "Schools, colleges and other educational institutions",
-  "Non-governmental organisations (NGOs)",
-  "Development organisations",
-  "Startups and entrepreneurs",
-] as const;
+export const audiences: { name: string; icon: IconName }[] = [
+  { name: "Government institutions and public-sector organisations", icon: "landmark" },
+  { name: "Private companies and corporate organisations", icon: "building" },
+  { name: "Small and medium-sized enterprises (SMEs)", icon: "store" },
+  { name: "Financial and business service organisations", icon: "chart" },
+  { name: "Schools, colleges and other educational institutions", icon: "graduation" },
+  { name: "Non-governmental organisations (NGOs)", icon: "heart" },
+  { name: "Development organisations", icon: "globe" },
+  { name: "Startups and entrepreneurs", icon: "rocket" },
+];
 
 export const contactBand = {
   title: "Have a problem in mind?",

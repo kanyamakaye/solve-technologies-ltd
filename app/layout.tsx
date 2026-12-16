@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, Source_Sans_3 } from "next/font/google";
+import { Nunito, Nunito_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { company } from "@/content/company";
@@ -7,8 +7,8 @@ import { siteUrl } from "@/lib/config";
 import "./globals.css";
 
 // Self-hosted at build time: the font files are served by this site, not Google.
-const heading = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"] });
-const body = Source_Sans_3({ variable: "--font-source-sans", subsets: ["latin"] });
+const heading = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+const body = Nunito_Sans({ variable: "--font-nunito-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e4238",
+  themeColor: "#0a1235",
 };
 
 const organization = {
@@ -51,10 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
         />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
         <a
           href="#main"
-          className="sr-only rounded-control bg-white px-4 py-3 font-semibold text-pine focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+          className="sr-only rounded-lg bg-white px-4 py-3 font-bold text-brand-700 shadow-lg focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
         >
           Skip to content
         </a>

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/sections/contact-band";
+import { CheckList } from "@/components/sections/feature-grid";
 import { QuestionList } from "@/components/sections/question-list";
-import { ServiceList } from "@/components/sections/service-list";
-import { BulletList } from "@/components/sections/stage-list";
-import { ButtonLink, Container, PageIntro, Section, TextLink } from "@/components/ui";
+import { ServiceCards } from "@/components/sections/service-cards";
+import { Accent, ButtonLink, IconTile, PageHero, Section, SectionHeader, TextLink } from "@/components/ui";
 import { company } from "@/content/company";
 import { stages } from "@/content/process";
 import { getService, services } from "@/content/services";
-import { enquireHref, routes, serviceHref } from "@/lib/routes";
 import { siteUrl } from "@/lib/config";
+import { enquireHref, routes, serviceHref } from "@/lib/routes";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -46,81 +46,106 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <PageIntro title={service.name} lead={service.answer ?? service.summary} />
-      <Container className="pt-8">
-        <p className="max-w-measure">{service.intro}</p>
-        <ButtonLink href={enquireHref(service.slug)} className="mt-8">
-          Ask about this service
+      <PageHero eyebrow="Services" title={service.name} lead={service.answer ?? service.summary}>
+        <ButtonLink href={enquireHref(service.slug)}>Ask about this service</ButtonLink>
+        <ButtonLink href={routes.services} variant="outlineDark">
+          All services
         </ButtonLink>
-      </Container>
+      </PageHero>
 
-      <Section aria-labelledby="includes-title">
-        <div className="grid gap-16 lg:grid-cols-2">
+      {/* Overview and inclusions */}
+      <Section aria-labelledby="overview-title">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <h2 id="includes-title" className="text-h2">
-              What this includes
+            <IconTile name={service.icon} size="lg" />
+            <h2 id="overview-title" className="mt-6 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Overview
             </h2>
-            <ul className="mt-8 border-t border-line">
-              {service.includes.map((item) => (
-                <li key={item} className="border-b border-line py-4">
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 text-lg leading-relaxed text-muted">{service.intro}</p>
+            <h3 className="mt-10 text-xl font-extrabold text-ink">Is this right for you?</h3>
+            <p className="mt-2 text-muted">This service is a good fit when:</p>
+            <CheckList items={service.suitedTo} className="mt-5" />
           </div>
-          <div>
-            <h2 className="text-h2">Is this right for you?</h2>
-            <p className="mt-4 text-muted">This service is a good fit when:</p>
-            <BulletList items={service.suitedTo} className="mt-6" />
+          <div className="self-start rounded-3xl border border-line bg-paper p-7 sm:p-9">
+            <h2 className="text-2xl font-extrabold text-ink">What this includes</h2>
+            <CheckList items={service.includes} className="mt-6" />
+            <ButtonLink href={enquireHref(service.slug)} className="mt-8 w-full sm:w-auto">
+              Discuss your needs
+            </ButtonLink>
           </div>
         </div>
       </Section>
 
-      <Section tone="mist" aria-labelledby="receive-title">
-        <div className="grid gap-16 lg:grid-cols-2">
+      {/* Deliverables and process */}
+      <section className="bg-space on-dark py-20 text-white sm:py-24" aria-labelledby="receive-title">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 id="receive-title" className="text-h2">
-              What you receive
-            </h2>
-            <BulletList items={service.deliverables} className="mt-8" />
+            <SectionHeader
+              id="receive-title"
+              dark
+              align="left"
+              eyebrow="What you receive"
+              title={
+                <>
+                  Clear results at <Accent dark>every step</Accent>
+                </>
+              }
+            />
+            <CheckList items={service.deliverables} dark className="mt-8" />
           </div>
-          <div>
-            <h2 className="text-h2">How a project runs</h2>
-            <p className="mt-4 max-w-measure text-muted">
+          <div className="rounded-3xl bg-white/5 p-7 ring-1 ring-white/10 sm:p-9">
+            <h2 className="text-2xl font-extrabold">How a project runs</h2>
+            <p className="mt-3 text-slate-300">
               Every project moves through six stages, from understanding your need to improving the
               solution after launch.
             </p>
-            <ol className="mt-6 space-y-2">
+            <ol className="mt-6 grid gap-3 sm:grid-cols-2">
               {stages.map((s, i) => (
-                <li key={s.name} className="flex gap-4">
-                  <span className="w-4 font-semibold text-leaf">{i + 1}</span>
-                  {s.name}
+                <li key={s.name} className="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-3">
+                  <span className="font-heading text-lg font-black text-leaf-400">{i + 1}</span>
+                  <span className="font-semibold">{s.name}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-6">
-              <TextLink href={routes.howWeWork}>See how we work</TextLink>
-            </p>
+            <div className="mt-6">
+              <TextLink href={routes.howWeWork} dark>
+                See how we work
+              </TextLink>
+            </div>
           </div>
         </div>
-      </Section>
+      </section>
 
-      <Section aria-labelledby="questions-title">
-        <h2 id="questions-title" className="text-h2">
-          Common questions
-        </h2>
-        <div className="mt-8 max-w-[50rem]">
+      {/* Questions */}
+      <Section tone="paper" aria-labelledby="questions-title">
+        <SectionHeader
+          id="questions-title"
+          eyebrow="Questions"
+          title={
+            <>
+              Common <Accent>questions</Accent>
+            </>
+          }
+        />
+        <div className="mx-auto mt-12 max-w-3xl">
           <QuestionList items={service.questions} />
         </div>
       </Section>
 
+      {/* Related */}
       {related.length > 0 && (
-        <Section aria-labelledby="related-title" className="pt-0">
-          <h2 id="related-title" className="text-h2">
-            Related services
-          </h2>
-          <div className="mt-8">
-            <ServiceList items={related} />
+        <Section aria-labelledby="related-title">
+          <SectionHeader
+            id="related-title"
+            eyebrow="Related services"
+            title={
+              <>
+                Often combined <Accent>with this service</Accent>
+              </>
+            }
+          />
+          <div className="mt-12">
+            <ServiceCards items={related} />
           </div>
         </Section>
       )}

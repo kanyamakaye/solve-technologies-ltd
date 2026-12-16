@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, TextLink } from "@/components/ui";
+import { Accent, ButtonLink, PageHero } from "@/components/ui";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -8,12 +8,19 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container className="py-section">
-      <h1 className="max-w-[20ch] text-h1">We can&apos;t find that page</h1>
-      <p className="mt-6 max-w-measure text-lead text-muted">
-        The address may have changed. Go to <TextLink href={routes.services}>Services</TextLink> or{" "}
-        <TextLink href={routes.contact}>contact us</TextLink>.
-      </p>
-    </Container>
+    <PageHero
+      eyebrow="Error 404"
+      title={
+        <>
+          We can&apos;t find <Accent dark>that page</Accent>
+        </>
+      }
+      lead="The address may have changed. Go to our services or contact us."
+    >
+      <ButtonLink href={routes.services}>Our services</ButtonLink>
+      <ButtonLink href={routes.contact} variant="outlineDark">
+        Contact us
+      </ButtonLink>
+    </PageHero>
   );
 }

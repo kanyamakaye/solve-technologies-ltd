@@ -5,6 +5,8 @@
 // The wording expands the company profile; it makes no claims about past
 // clients, results or prices. Review the questions and answers before launch.
 
+import type { IconName } from "@/components/icons";
+
 export interface Question {
   q: string;
   a: string;
@@ -13,6 +15,7 @@ export interface Question {
 export interface Service {
   slug: string;
   name: string;
+  icon: IconName;
   /** One line, shown in the service list. */
   summary: string;
   /** Opening paragraph on the service page. */
@@ -32,6 +35,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "custom-software",
+    icon: "code",
     name: "Custom software",
     summary: "Applications designed around how your organisation works.",
     intro:
@@ -78,6 +82,7 @@ export const services: Service[] = [
   },
   {
     slug: "systems-integration",
+    icon: "layers",
     name: "Systems design and integration",
     summary: "Hardware, software and networks planned to work together.",
     intro:
@@ -119,6 +124,7 @@ export const services: Service[] = [
   },
   {
     slug: "data-management",
+    icon: "database",
     name: "Data management",
     summary: "Databases and processing that keep information consistent.",
     intro:
@@ -160,6 +166,7 @@ export const services: Service[] = [
   },
   {
     slug: "web-apps-databases",
+    icon: "globe",
     name: "Websites, apps and databases",
     summary: "Public websites and web applications, from design to launch.",
     intro:
@@ -201,6 +208,7 @@ export const services: Service[] = [
   },
   {
     slug: "hosting-infrastructure",
+    icon: "server",
     name: "Hosting and infrastructure",
     summary: "Infrastructure to deploy, host and run your systems.",
     intro:
@@ -237,6 +245,7 @@ export const services: Service[] = [
   },
   {
     slug: "research-development",
+    icon: "flask",
     name: "Research and development",
     summary: "Testing new technology against practical problems.",
     intro:
@@ -268,6 +277,7 @@ export const services: Service[] = [
   },
   {
     slug: "software-supply",
+    icon: "package",
     name: "Software supply",
     summary: "Wholesale and distribution of business software.",
     intro:

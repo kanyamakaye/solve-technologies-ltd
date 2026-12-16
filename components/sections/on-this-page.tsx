@@ -1,16 +1,16 @@
-/** Jump links to the sections of a long page. */
+/** Jump links to the sections of a long page, as pills. */
 export function OnThisPage({ items }: { items: readonly { id: string; label: string }[] }) {
   return (
-    <nav aria-labelledby="on-this-page" className="mt-12">
-      <h2 id="on-this-page" className="text-small font-semibold text-muted">
+    <nav aria-labelledby="on-this-page" className="rounded-2xl border border-line bg-paper p-6">
+      <h2 id="on-this-page" className="text-sm font-bold text-muted">
         On this page
       </h2>
-      <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-2">
+      <ul className="mt-3 flex flex-wrap gap-2">
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="inline-flex min-h-12 items-center font-semibold text-leaf underline decoration-1 underline-offset-4 hover:text-pine hover:decoration-2"
+              className="inline-flex min-h-10 items-center rounded-full bg-white px-4 text-sm font-bold text-brand-700 ring-1 ring-line hover:ring-brand-400"
             >
               {item.label}
             </a>

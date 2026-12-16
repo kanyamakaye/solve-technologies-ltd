@@ -2,6 +2,8 @@
 
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import Link from "next/link";
+import { Icon } from "@/components/icons";
+import { CheckList } from "@/components/sections/feature-grid";
 import { buttonClass } from "@/components/ui";
 import { services } from "@/content/services";
 import { serviceHref } from "@/lib/routes";
@@ -37,20 +39,20 @@ export function ProblemPicker() {
 
   function onClick(i: number) {
     setActive(i);
-    // Below 960 px the answer sits under the list: bring it into view.
-    if (window.matchMedia("(width < 60rem)").matches) {
+    // Below 1024 px the answer sits under the list: bring it into view.
+    if (window.matchMedia("(width < 64rem)").matches) {
       requestAnimationFrame(() => panels.current[i]?.scrollIntoView({ block: "start" }));
     }
   }
 
   return (
-    <div className="mt-12 grid lg:grid-cols-[5fr_6fr] lg:gap-16">
+    <div className="grid gap-6 rounded-3xl bg-white/5 p-4 text-left ring-1 ring-white/10 backdrop-blur-sm sm:p-6 lg:grid-cols-[5fr_6fr] lg:gap-8">
       <div
         role={hydrated ? "tablist" : undefined}
         aria-orientation={hydrated ? "vertical" : undefined}
         aria-label={hydrated ? "Common problems" : undefined}
         onKeyDown={onKeyDown}
-        className="js-only border-t border-on-pine/30"
+        className="js-only space-y-2"
       >
         {items.map((s, i) => {
           const selected = i === active;
@@ -67,19 +69,28 @@ export function ProblemPicker() {
               aria-controls={hydrated ? `panel-${s.slug}` : undefined}
               tabIndex={hydrated && !selected ? -1 : 0}
               onClick={() => onClick(i)}
-              className={`relative flex min-h-12 w-full items-center border-b border-l-4 border-b-on-pine/30 py-4 pr-4 pl-4 text-left text-lead transition-colors ${
+              className={`flex min-h-14 w-full items-center gap-4 rounded-2xl px-4 py-3 text-left transition-colors ${
                 selected
-                  ? "border-l-marigold font-semibold text-white lg:after:absolute lg:after:top-1/2 lg:after:left-full lg:after:h-[3px] lg:after:w-16 lg:after:-translate-y-1/2 lg:after:bg-marigold"
-                  : "border-l-transparent text-on-pine hover:text-white hover:underline hover:underline-offset-4"
+                  ? "bg-white font-bold text-navy-950 shadow-lg"
+                  : "text-slate-200 hover:bg-white/10 hover:text-white"
               }`}
             >
+              <span
+                aria-hidden="true"
+                className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                  selected ? "bg-linear-to-br from-brand-500 to-cyan-500 text-white" : "bg-white/10 text-cyan-200"
+                }`}
+              >
+                <Icon name={s.icon} className="h-5 w-5" />
+              </span>
               {s.problem}
+              {selected && <Icon name="arrowRight" className="ml-auto hidden h-5 w-5 text-brand-600 lg:block" />}
             </button>
           );
         })}
       </div>
 
-      <div className="mt-8 lg:mt-0 lg:border-l-[3px] lg:border-marigold lg:pl-12">
+      <div className="rounded-2xl bg-linear-to-br from-white/10 to-white/5 p-6 ring-1 ring-white/15 sm:p-8">
         {items.map((s, i) => (
           <div
             key={s.slug}
@@ -90,14 +101,19 @@ export function ProblemPicker() {
             role={hydrated ? "tabpanel" : undefined}
             aria-labelledby={hydrated ? `tab-${s.slug}` : undefined}
             data-active={i === active ? "" : undefined}
-            className="scroll-mt-24 border-t border-on-pine/30 py-8 first:border-t-0 first:pt-0 lg:py-0 picker-panel [.js_&]:border-0 [.js_&]:pt-0"
+            className="picker-panel scroll-mt-28 border-t border-white/10 py-6 first:border-t-0 first:pt-0 [.js_&]:border-0 [.js_&]:py-0"
           >
             {/* Without JavaScript the problem is shown above its answer. */}
-            <p className="mb-2 text-on-pine [.js_&]:hidden">{s.problem}</p>
-            <h2 className="text-h2 text-white">{s.name}</h2>
-            <p className="mt-4 max-w-measure text-lead text-on-pine">{s.answer}</p>
-            <Link href={serviceHref(s.slug)} className={`${buttonClass.pine} mt-8`}>
+            <p className="mb-2 text-sm text-cyan-200 [.js_&]:hidden">{s.problem}</p>
+            <p className="text-sm font-bold tracking-wide text-leaf-400 uppercase [html:not(.js)_&]:hidden">
+              The service for this
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">{s.name}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate-300">{s.answer}</p>
+            <CheckList items={s.includes.slice(0, 3)} dark className="mt-6" />
+            <Link href={serviceHref(s.slug)} className={`${buttonClass("light")} mt-8`}>
               See {s.name.toLowerCase()}
+              <Icon name="arrowRight" className="h-4 w-4" />
             </Link>
           </div>
         ))}

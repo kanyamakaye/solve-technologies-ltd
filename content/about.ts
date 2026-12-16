@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/icons";
+
 // About page copy, rewritten from the company profile in plain language.
 
 export const about = {
@@ -25,37 +27,42 @@ export const aboutSections = [
   { id: "registration", label: "Company registration" },
 ] as const;
 
-export const values = [
-  { name: "Innovation", text: "We look for better ways to solve business and technical problems." },
-  { name: "Integrity", text: "We are honest, transparent and accountable." },
-  { name: "Customer focus", text: "We learn what you need before we propose a solution." },
-  { name: "Quality", text: "We hold design, development and delivery to a high standard." },
-  { name: "Collaboration", text: "We share knowledge and work closely with clients and partners." },
-  { name: "Continuous learning", text: "We keep our skills current as technology changes." },
-] as const;
+export const values: { name: string; icon: IconName; text: string }[] = [
+  { name: "Innovation", icon: "spark", text: "We look for better ways to solve business and technical problems." },
+  { name: "Integrity", icon: "shield", text: "We are honest, transparent and accountable." },
+  { name: "Customer focus", icon: "target", text: "We learn what you need before we propose a solution." },
+  { name: "Quality", icon: "award", text: "We hold design, development and delivery to a high standard." },
+  { name: "Collaboration", icon: "users", text: "We share knowledge and work closely with clients and partners." },
+  { name: "Continuous learning", icon: "book", text: "We keep our skills current as technology changes." },
+];
 
-export const differences = [
+export const differences: { name: string; icon: IconName; text: string }[] = [
   {
     name: "One partner across the system",
+    icon: "layers",
     text: "Software, databases, integration, data processing and infrastructure sit with one team, so the parts of a solution are planned to work together.",
   },
   {
     name: "Built for your requirements",
+    icon: "settings",
     text: "We start from how your organisation works and build what it needs, instead of relying only on generic products.",
   },
   {
     name: "Tied to business goals",
+    icon: "briefcase",
     text: "Each technical decision is checked against the objective it serves, such as saving staff time, reducing errors or improving a service.",
   },
   {
     name: "Clear communication",
+    icon: "users",
     text: "You know what stage a project is in, what has been agreed and what comes next.",
   },
   {
     name: "Room to improve",
+    icon: "refresh",
     text: "Research and continuous improvement are part of the business, so solutions can be adapted as needs and technology change.",
   },
-] as const;
+];
 
 export const priorities = [
   "Deliver software that solves real business and institutional problems",

@@ -1,9 +1,11 @@
 // How we work: the six delivery stages and general questions.
 
+import type { IconName } from "@/components/icons";
 import type { Question } from "@/content/services";
 
 export interface Stage {
   name: string;
+  icon: IconName;
   /** One sentence, from the specification. */
   text: string;
   activities: string[];
@@ -14,6 +16,7 @@ export interface Stage {
 export const stages: Stage[] = [
   {
     name: "Understand the need",
+    icon: "search",
     text: "We discuss your objectives, daily operations and the results you expect.",
     activities: [
       "Talk with the people who do the work, not only managers",
@@ -24,6 +27,7 @@ export const stages: Stage[] = [
   },
   {
     name: "Plan the solution",
+    icon: "compass",
     text: "We define the requirements, choose the technology and set out the design.",
     activities: [
       "Choose technology that suits your budget and environment",
@@ -34,6 +38,7 @@ export const stages: Stage[] = [
   },
   {
     name: "Build and customise",
+    icon: "code",
     text: "We develop, configure and connect the solution to the agreed requirements.",
     activities: [
       "Develop and configure the solution",
@@ -44,6 +49,7 @@ export const stages: Stage[] = [
   },
   {
     name: "Test",
+    icon: "check",
     text: "We check that it works, look for problems and compare it with the requirements.",
     activities: [
       "Test each function and the solution as a whole",
@@ -54,6 +60,7 @@ export const stages: Stage[] = [
   },
   {
     name: "Launch",
+    icon: "rocket",
     text: "We deploy the solution in your working environment.",
     activities: [
       "Deploy in your environment and move any existing data",
@@ -64,6 +71,7 @@ export const stages: Stage[] = [
   },
   {
     name: "Improve",
+    icon: "refresh",
     text: "We maintain and adapt it as your needs change.",
     activities: [
       "Maintain the solution and fix issues",
@@ -74,20 +82,23 @@ export const stages: Stage[] = [
   },
 ];
 
-export const principles = [
+export const principles: { name: string; icon: IconName; text: string }[] = [
   {
     name: "Agreed in writing",
+    icon: "file",
     text: "Requirements, scope, timing and cost are confirmed with you before development begins.",
   },
   {
     name: "Your team involved",
+    icon: "users",
     text: "The people who will use the solution help shape it, so it fits the work they actually do.",
   },
   {
     name: "Confidential by default",
+    icon: "shield",
     text: "Your information is used only for your project and handled with care.",
   },
-] as const;
+];
 
 export const questions: Question[] = [
   {

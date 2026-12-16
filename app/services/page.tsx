@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactBand } from "@/components/sections/contact-band";
-import { ServiceList } from "@/components/sections/service-list";
-import { Container, PageIntro } from "@/components/ui";
+import { ServiceCards } from "@/components/sections/service-cards";
+import { Accent, PageHero, Section } from "@/components/ui";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -14,10 +14,21 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageIntro title="Services" lead="Choose a service to see what it includes." />
-      <Container className="pt-12 pb-section">
-        <ServiceList headingLevel="h2" />
-      </Container>
+      <PageHero
+        eyebrow="Our services"
+        title={
+          <>
+            Technology services built around <Accent dark>your needs</Accent>
+          </>
+        }
+        lead="Seven registered business areas covering the full life of your digital systems. Choose a service to see what it includes."
+      />
+      <Section aria-labelledby="all-services">
+        <h2 id="all-services" className="sr-only">
+          All services
+        </h2>
+        <ServiceCards withCta />
+      </Section>
       <ContactBand />
     </>
   );

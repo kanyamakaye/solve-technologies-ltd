@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
+import { Icon } from "@/components/icons";
 import { ContactBand } from "@/components/sections/contact-band";
-import { DividedList, NamedList } from "@/components/sections/divided-list";
 import { FactTable } from "@/components/sections/fact-table";
+import { CheckList, FeatureGrid } from "@/components/sections/feature-grid";
 import { OnThisPage } from "@/components/sections/on-this-page";
-import { SectionHeading } from "@/components/sections/section-heading";
-import { BulletList } from "@/components/sections/stage-list";
-import { Container, PageIntro, Section, TextLink } from "@/components/ui";
+import { Accent, ButtonLink, Container, IconTile, PageHero, Pill, Section, SectionHeader } from "@/components/ui";
 import {
   about,
   aboutSections,
@@ -27,110 +26,214 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageIntro title={about.title} lead={about.lead} />
-      <Container className="pt-8">
-        <div className="max-w-measure space-y-4">
-          {about.overview.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-        <OnThisPage items={aboutSections} />
-      </Container>
+      <PageHero
+        eyebrow="Who we are"
+        title={
+          <>
+            Technology that solves <Accent dark>real problems</Accent>
+          </>
+        }
+        lead={about.lead}
+      />
 
-      <Section id="purpose" aria-labelledby="purpose-title">
-        <h2 id="purpose-title" className="sr-only">
-          Vision and mission
-        </h2>
-        <div className="grid gap-12 border-t border-line pt-12 md:grid-cols-2">
+      {/* Overview */}
+      <Section aria-labelledby="overview-title">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
-            <h3 className="text-h3">Our vision</h3>
-            <p className="mt-4 text-lead text-muted">{about.vision}</p>
+            <Pill>About Solve Technologies</Pill>
+            <h2 id="overview-title" className="mt-5 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              A Rwandan company built to <Accent>solve</Accent>
+            </h2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+              {about.overview.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
-          <div>
-            <h3 className="text-h3">Our mission</h3>
-            <p className="mt-4 text-lead text-muted">{about.mission}</p>
-          </div>
+          <OnThisPage items={aboutSections} />
         </div>
       </Section>
 
-      <Section tone="mist" id="leadership" aria-labelledby="leadership-title">
-        <SectionHeading id="leadership-title" title="Leadership" />
-        {/* Add the CEO's portrait and a two-sentence biography when supplied. */}
-        <p className="mt-8 font-heading text-h3 font-[650]">{company.ceo.name}</p>
-        <p className="mt-2 text-muted">{company.ceo.role}</p>
-      </Section>
+      {/* Vision and mission */}
+      <section id="purpose" className="bg-space on-dark scroll-mt-20 py-20 text-white sm:py-24" aria-labelledby="purpose-title">
+        <Container>
+          <h2 id="purpose-title" className="sr-only">
+            Vision and mission
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              { title: "Our vision", text: about.vision, icon: "eye" as const },
+              { title: "Our mission", text: about.mission, icon: "target" as const },
+            ].map((b, i) => (
+              <div key={b.title} className="rounded-3xl bg-white/5 p-8 ring-1 ring-white/10 sm:p-10">
+                <IconTile name={b.icon} index={i} size="lg" />
+                <h3 className="mt-6 text-2xl font-extrabold">{b.title}</h3>
+                <p className="mt-4 text-lg leading-relaxed text-slate-300">{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
 
-      <Section id="values" aria-labelledby="values-title">
-        <SectionHeading id="values-title" title="What we value" />
-        <div className="mt-12">
-          <NamedList items={values} />
+      {/* Leadership */}
+      <Section id="leadership" className="scroll-mt-20" aria-labelledby="leadership-title">
+        <SectionHeader
+          id="leadership-title"
+          eyebrow="Leadership"
+          title={
+            <>
+              Led with <Accent>accountability</Accent>
+            </>
+          }
+        />
+        {/* Replace the icon with the CEO's portrait and add a two-sentence biography when supplied. */}
+        <div className="mx-auto mt-12 flex max-w-xl flex-col items-center rounded-3xl border border-line bg-white p-10 text-center">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-brand-500 to-leaf-500 text-white"
+          >
+            <Icon name="user" className="h-11 w-11" />
+          </span>
+          <p className="mt-6 font-heading text-2xl font-extrabold text-ink">{company.ceo.name}</p>
+          <p className="mt-1 text-muted">{company.ceo.role}</p>
         </div>
       </Section>
 
-      <Section tone="mist" id="difference" aria-labelledby="difference-title">
-        <SectionHeading
+      {/* Values */}
+      <Section tone="paper" id="values" className="scroll-mt-20" aria-labelledby="values-title">
+        <SectionHeader
+          id="values-title"
+          eyebrow="Our values"
+          title={
+            <>
+              What we <Accent>stand for</Accent>
+            </>
+          }
+          lead="Six principles guide how we work with clients, partners and each other."
+        />
+        <div className="mt-14">
+          <FeatureGrid items={values} />
+        </div>
+      </Section>
+
+      {/* Differences */}
+      <Section id="difference" className="scroll-mt-20" aria-labelledby="difference-title">
+        <SectionHeader
           id="difference-title"
-          title="How we work differently"
+          eyebrow="Why work with us"
+          title={
+            <>
+              How we work <Accent>differently</Accent>
+            </>
+          }
           lead="Organisations need a partner that understands both the technology and the work it supports."
         />
-        <div className="mt-12">
-          <NamedList items={differences} />
+        <div className="mt-14">
+          <FeatureGrid items={differences} />
         </div>
       </Section>
 
-      <Section id="clients" aria-labelledby="clients-title">
-        <SectionHeading
-          id="clients-title"
-          title="Who we work with"
-          lead="We support organisations at every stage of digital development, from first technology plans to software development and systems integration."
+      {/* Clients */}
+      <section id="clients" className="bg-space on-dark scroll-mt-20 py-20 text-white sm:py-24" aria-labelledby="clients-title">
+        <Container>
+          <SectionHeader
+            id="clients-title"
+            dark
+            eyebrow="Who we work with"
+            title={
+              <>
+                Serving organisations <Accent dark>across sectors</Accent>
+              </>
+            }
+            lead="We support organisations at every stage of digital development, from first technology plans to software development and systems integration."
+          />
+          <div className="mt-14">
+            <FeatureGrid items={audiences} dark columns={4} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Priorities */}
+      <Section id="priorities" className="scroll-mt-20" aria-labelledby="priorities-title">
+        <SectionHeader
+          id="priorities-title"
+          eyebrow="Strategic objectives"
+          title={
+            <>
+              Our <Accent>priorities</Accent>
+            </>
+          }
+          lead="The objectives that guide how the company grows."
         />
-        <div className="mt-12">
-          <DividedList items={audiences} />
-        </div>
-      </Section>
-
-      <Section tone="mist" id="priorities" aria-labelledby="priorities-title">
-        <SectionHeading id="priorities-title" title="Our priorities" lead="The objectives that guide how the company grows." />
-        <ol className="mt-12 grid border-t border-line md:grid-cols-2 md:gap-x-12 lg:grid-cols-3">
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {priorities.map((p, i) => (
-            <li key={p} className="flex gap-4 border-b border-line py-4">
-              <span className="w-6 shrink-0 font-semibold text-leaf">{i + 1}</span>
-              {p}
+            <li key={p} className="flex gap-4 rounded-2xl border border-line bg-white p-6">
+              <span className="font-heading text-3xl font-black text-brand-200">{String(i + 1).padStart(2, "0")}</span>
+              <span className="pt-1 font-semibold text-ink">{p}</span>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section id="responsibility" aria-labelledby="responsibility-title">
-        <div className="grid gap-12 lg:grid-cols-2">
+      {/* Governance */}
+      <Section tone="paper" id="responsibility" className="scroll-mt-20" aria-labelledby="responsibility-title">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionHeading id="responsibility-title" title="Governance and responsibility" />
-            <div className="mt-6 max-w-measure space-y-4 text-muted">
+            <SectionHeader
+              id="responsibility-title"
+              align="left"
+              eyebrow="Governance"
+              title={
+                <>
+                  Governance and <Accent>responsibility</Accent>
+                </>
+              }
+            />
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
               {governance.text.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
           </div>
-          <div>
-            <h3 className="text-h3">Our commitments</h3>
-            <BulletList items={governance.commitments} className="mt-6" />
+          <div className="rounded-3xl border border-line bg-white p-8 sm:p-10">
+            <h3 className="text-xl font-extrabold text-ink">Our commitments</h3>
+            <CheckList items={governance.commitments} className="mt-6" />
           </div>
         </div>
       </Section>
 
-      <Section tone="mist" id="partner" aria-labelledby="partner-title">
-        <SectionHeading id="partner-title" title="Partner with us" lead={partnership.text} />
-        <div className="mt-12">
-          <DividedList items={partnership.types} />
+      {/* Partnerships */}
+      <Section id="partner" className="scroll-mt-20" aria-labelledby="partner-title">
+        <SectionHeader
+          id="partner-title"
+          eyebrow="Partnerships"
+          title={
+            <>
+              Partner <Accent>with us</Accent>
+            </>
+          }
+          lead={partnership.text}
+        />
+        <div className="mx-auto mt-12 max-w-4xl rounded-3xl border border-line bg-paper p-8 sm:p-10">
+          <CheckList items={partnership.types} columns={2} />
         </div>
-        <p className="mt-8">
-          <TextLink href={enquireHref("partnership")}>Discuss a partnership</TextLink>
-        </p>
+        <div className="mt-10 text-center">
+          <ButtonLink href={enquireHref("partnership")}>Discuss a partnership</ButtonLink>
+        </div>
       </Section>
 
-      <Section id="registration" aria-labelledby="registration-title">
-        <SectionHeading id="registration-title" title="Company registration" />
-        <div className="mt-12 max-w-[50rem]">
+      {/* Registration */}
+      <Section tone="paper" id="registration" className="scroll-mt-20" aria-labelledby="registration-title">
+        <SectionHeader
+          id="registration-title"
+          eyebrow="Official details"
+          title={
+            <>
+              Company <Accent>registration</Accent>
+            </>
+          }
+        />
+        <div className="mx-auto mt-12 max-w-3xl">
           <FactTable rows={registration} />
         </div>
       </Section>
